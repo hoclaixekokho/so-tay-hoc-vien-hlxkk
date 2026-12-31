@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="HLXKK Sổ HV" />
+  <link rel="icon" href="icon.PNG" />
+  <link rel="apple-touch-icon" href="icon.PNG" />
+  <title>Theo dõi học viên — Học Lái Xe Không Khó</title>
+  <style>
+    :root {
+      --bg:#0b1220; --card:#152033; --card2:#0f172a; --text:#f8fafc;
+      --muted:#94a3b8; --accent:#22c55e; --blue:#38bdf8; --warn:#facc15; --border:#2b3b55;
+    }
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:14px 14px 80px; }
+    .top { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+    .top img { width:40px; height:40px; border-radius:10px; object-fit:cover; border:1px solid var(--border); background:#0f172a; }
+    h1 { font-size:17px; margin:0; }
+    .sub { font-size:12px; color:var(--muted); }
+    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+    .tab-btn {
+      padding:10px; border-radius:10px; border:1px solid var(--border);
+      background:var(--card2); color:var(--muted); font-weight:700; font-size:13px; cursor:pointer;
+    }
+    .tab-btn.active { background:var(--accent); color:#052e16; border-color:var(--accent); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; }
+    label { display:block; font-size:12px; color:var(--muted); margin:8px 0 4px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+    input, select, textarea, button {
+      width:100%; padding:10px; border-radius:8px; border:1px solid var(--border);
+      background:var(--card2); color:var(--text); font-size:14px;
+    }
+    textarea { min-height:64px; resize:vertical; }
+    .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+    .tag {
+      width:auto; padding:6px 10px; font-size:12px; border-radius:999px;
+      background:#243552; border:1px solid transparent; cursor:pointer;
+    }
+    .tag.on { background:#14532d; border-color:var(--accent); color:#dcfce7; font-weight:600; }
+    .btn-main { background:var(--accent); color:#052e16; font-weight:700; border:none; margin-top:10px; cursor:pointer; }
+    .btn-blue { background:var(--blue); color:#062033; font-weight:700; border:none; margin-top:10px; cursor:pointer; }
+    .row-tools { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .row-tools button, .row-tools label.file-btn {
+      width:auto; padding:7px 10px; font-size:12px; border-radius:8px;
+      border:1px solid var(--border); background:var(--card2); color:var(--text); cursor:pointer; margin:0;
+    }
+    .student { border-top:1px solid var(--border); padding:12px 0; }
+    .student:first-child { border-top:none; padding-top:2px; }
+    .row-top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+    .meta { color:var(--muted); font-size:12px; margin-top:3px; }
+    .weak { color:var(--warn); font-size:13px; margin-top:6px; white-space:pre-wrap; }
+    .review {
+      color:#e2e8f0; font-size:13px; margin-top:6px; white-space:pre-wrap;
+      background:var(--card2); border-left:3px solid var(--blue); padding:8px; border-radius:6px;
+    }
+    .fix-box {
+      color:#bbf7d0; font-size:13px; margin-top:8px; white-space:pre-wrap;
+      background:#0b2318; border:1px solid #166534; padding:9px; border-radius:8px;
+    }
+    .history { margin-top:8px; padding-left:12px; border-left:2px dashed var(--border); font-size:12px; color:#cbd5e1; }
+    .history div { margin-bottom:5px; }
+    .actions { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+    .actions button, .actions a {
+      width:auto; padding:6px 10px; font-size:12px; text-decoration:none;
+      border-radius:7px; border:1px solid var(--border); background:var(--card2); color:var(--text); cursor:pointer;
+    }
+    .actions .btn-copy { border-color:var(--blue); color:var(--blue); font-weight:700; }
+    .badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; background:#334155; color:#f8fafc; margin-left:6px; }
+    .badge.pending { background:#854d0e; color:#fef08a; }
+    .toast {
+      position:fixed; left:50%; bottom:20px; transform:translateX(-50%);
+      background:var(--accent); color:#052e16; font-weight:700; font-size:13px;
+      padding:8px 14px; border-radius:999px; display:none; z-index:99;
+    }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <img src="icon.PNG" alt="Logo" onerror="this.style.display='none'" />
+    <div>
+      <h1>Học Lái Xe Không Khó — Long Biên</h1>
+      <div class="sub">Không học để thi — Mà học để lái được ngoài đường thật</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabTeacherBtn" onclick="switchTab('teacher')">Thầy Hà quản lý</button>
+    <button class="tab-btn" id="tabStudentBtn" onclick="switchTab('student')">HV tự đánh giá</button>
+  </div>
+
+  <!-- TAB 1: THẦY HÀ -->
+  <section id="teacherTab">
+    <div class="card" id="pendingCard" style="display:none;">
+      <strong style="color:#fde047;">Báo cáo tự đánh giá chờ thầy duyệt (<span id="pendingCount">0</span>)</strong>
+      <div id="pendingList" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <form id="form">
+        <input type="hidden" id="editId" />
+        <div class="grid2">
+          <input id="name" placeholder="Họ và tên *" required />
+          <input id="phone" placeholder="Số điện thoại *" type="tel" required />
+        </div>
+        <div class="grid3" style="margin-top:8px;">
+          <select id="license">
+            <option value="B1">Hạng B1</option>
+            <option value="B2">Hạng B2</option>
+            <option value="C1">Hạng C1</option>
+            <option value="C">Hạng C</option>
+            <option value="Bổ túc">Bổ túc</option>
+          </select>
+          <input id="sessionsDone" type="number" min="0" placeholder="Buổi đã học" />
+          <select id="status">
+            <option value="Đang học">Đang học</option>
+            <option value="Cần ôn kỹ">Cần ôn kỹ</option>
+            <option value="Sắp thi">Sắp thi</option>
+          </select>
+        </div>
+
+        <label for="nextSchedule">Lịch buổi tiếp theo (để gửi kèm tin nhắn)</label>
+        <input id="nextSchedule" placeholder="VD: 16h30 Thứ 3 — Ôn ghép ngang & đường đông" />
+
+        <label for="weakness">Kỹ năng đang yếu</label>
+        <textarea id="weakness" placeholder="Vd: căn lề phải, đề-pa, ghép ngang..."></textarea>
+        <div class="tags" id="teacherWeakTags"></div>
+
+        <label for="lessonNote">Nhận xét buổi học hôm nay (lưu vào lịch sử + copy gửi HV)</label>
+        <textarea id="lessonNote" placeholder="Hôm nay tiến bộ gì, cần lưu ý gì..."></textarea>
+        <div class="tags" id="teacherNoteTags"></div>
+
+        <button class="btn-main" type="submit" id="submitBtn">Lưu & ghi nhận xét buổi học</button>
+      </form>
+    </div>
+
+    <div class="row-tools">
+      <input id="search" style="flex:1; min-width:170px;" placeholder="Tìm tên, SĐT, kỹ năng, nhận xét..." />
+      <button type="button" onclick="exportJson()">Sao lưu JSON</button>
+      <label class="file-btn">Khôi phục JSON <input type="file" accept=".json" style="display:none" onchange="importJson(event)" /></label>
+      <button type="button" onclick="exportCsv()">CSV</button>
+    </div>
+
+    <div class="card" id="list"></div>
+  </section>
+
+  <!-- TAB 2: HỌC VIÊN TỰ ĐÁNH GIÁ -->
+  <section id="studentTab" class="hidden">
+    <div class="card">
+      <strong>Học viên tự nhận xét điểm yếu</strong>
+      <div class="meta">Chọn phần đang thấy yếu, hệ thống tự gợi ý cách khắc phục để bạn luyện thêm trước buổi tới.</div>
+
+      <div class="grid2" style="margin-top:10px;">
+        <input id="svName" placeholder="Họ và tên của bạn *" />
+        <input id="svPhone" placeholder="Số điện thoại *" type="tel" />
+      </div>
+      <div class="grid2" style="margin-top:8px;">
+        <select id="svLicense">
+          <option value="B1">Hạng B1</option>
+          <option value="B2">Hạng B2</option>
+          <option value="C1">Hạng C1</option>
+          <option value="C">Hạng C</option>
+          <option value="Bổ túc">Bổ túc tay lái</option>
+        </select>
+        <select id="svConfidence">
+          <option value="2/5 - Còn run, hay lúng túng">Tự tin: 2/5 (Còn run)</option>
+          <option value="3/5 - Tạm ổn, chưa đều">Tự tin: 3/5 (Chưa đều)</option>
+          <option value="4/5 - Khá tự tin">Tự tin: 4/5 (Khá ổn)</option>
+        </select>
+      </div>
+
+      <label>Chạm chọn kỹ năng đang thấy yếu</label>
+      <div class="tags" id="svSkillTags"></div>
+
+      <label for="svExtra">Tự ghi thêm tình huống bạn sợ nhất</label>
+      <textarea id="svExtra" placeholder="Vd: xe máy tạt đầu lúc rẽ phải, canh đầu xe khi vào ngõ..."></textarea>
+
+      <button class="btn-blue" type="button" onclick="generateSelfFix()">Tạo gợi ý khắc phục cho tôi</button>
+
+      <div id="svResult" class="hidden" style="margin-top:12px;">
+        <div class="fix-box" id="svFixText"></div>
+        <div class="actions">
+          <button class="btn-copy" type="button" onclick="copyStudentReport()">Copy gửi Thầy Hà</button>
+          <button type="button" onclick="sendToTeacherQueue()">Gửi vào danh sách chờ duyệt</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">Đã lưu!</div>
+
+  <script>
+    const KEY_STUDENTS = "hlxkk_students_v2";
+    const KEY_PENDING = "hlxkk_pending_v1";
+    const HOTLINE = "0985 187 117";
+
+    const SKILLS = [
+      { key: "Căn lề phải", fix: "Căn lề phải: chạy chậm đường vắng, giữ vạch/tim đường đúng mốc gương & táp-lô; không nhìn sát mũi xe mà nhìn xa 15–20m." },
+      { key: "Đề-pa", fix: "Đề-pa: làm quen điểm bám côn/phanh trên dốc nhẹ, giữ chân phanh đến khi xe rung nhẹ mới nhả từ từ; không vội đệm ga lớn." },
+      { key: "Ghép ngang", fix: "Ghép ngang: dừng song song đúng cự ly, đánh hết lái theo mốc gương/đuôi xe, trả thẳng lái sớm trước khi lùi sâu." },
+      { key: "Ghép dọc", fix: "Ghép dọc: canh góc vào chuồng rộng từ đầu, chỉnh từng nhịp ngắn và luôn dừng hẳn trước khi đổi số tiến/lùi." },
+      { key: "Quan sát gương", fix: "Gương & điểm mù: tạo thói quen liếc gương trái/phải trước mỗi lần rẽ hoặc đổi làn, kết hợp ngoái đầu kiểm tra nhanh." },
+      { key: "Đường đông", fix: "Đường đông: giữ khoảng cách an toàn với xe trước, ưu tiên phanh nhả nhịp nhàng thay vì phanh gấp; giữ tâm lý bình tĩnh." },
+      { key: "Giữ ga/phanh", fix: "Ga & phanh: đặt gót chân làm trụ, chuyển chân dứt khoát; rà phanh trước ổ gà, ngã tư và xe máy cắt ngang." }
+    ];
+
+    const NOTE_TAGS = [
+      "Tâm lý tốt, bớt run.",
+      "Đánh lái mượt hơn buổi trước.",
+      "Cần liếc gương sớm hơn.",
+      "Buổi tới tập trung sửa lỗi trọng tâm."
+    ];
+
+    let students = JSON.parse(localStorage.getItem(KEY_STUDENTS) || "[]");
+    let pending = JSON.parse(localStorage.getItem(KEY_PENDING) || "[]");
+    let selectedSvSkills = new Set();
+    let lastStudentReport = "";
+
+    function switchTab(tab) {
+      const isT = tab === "teacher";
+      teacherTab.classList.toggle("hidden", !isT);
+      studentTab.classList.toggle("hidden", isT);
+      tabTeacherBtn.classList.toggle("active", isT);
+      tabStudentBtn.classList.toggle("active", !isT);
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => toast.style.display = "none", 1900);
+    }
+
+    function copyText(text, msg = "Đã copy!") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta); showToast(msg);
+    }
+
+    function initTags() {
+      SKILLS.forEach(s => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "tag"; b.textContent = "+ " + s.key;
+        b.onclick = () => { weakness.value = weakness.value ? `${weakness.value}, ${s.key.toLowerCase()}` : s.key; };
+        teacherWeakTags.appendChild(b);
+
+        const sb = document.createElement("button");
+        sb.type = "button"; sb.className = "tag"; sb.textContent = s.key;
+        sb.onclick = () => {
+          if (selectedSvSkills.has(s.key)) { selectedSvSkills.delete(s.key); sb.classList.remove("on"); }
+          else { selectedSvSkills.add(s.key); sb.classList.add("on"); }
+        };
+        svSkillTags.appendChild(sb);
+      });
+
+      NOTE_TAGS.forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "tag"; b.textContent = "+ " + t;
+        b.onclick = () => { lessonNote.value = lessonNote.value ? `${lessonNote.value} ${t}` : t; };
+        teacherNoteTags.appendChild(b);
+      });
+    }
+
+    function saveAll() {
+      localStorage.setItem(KEY_STUDENTS, JSON.stringify(students));
+      localStorage.setItem(KEY_PENDING, JSON.stringify(pending));
+      render();
+    }
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const id = editId.value || String(Date.now());
+      const nowStr = new Date().toLocaleDateString("vi-VN");
+      const existing = students.find(x => x.id === id);
+      const history = existing?.history ? [...existing.history] : [];
+      const noteVal = lessonNote.value.trim();
+      const weakVal = weakness.value.trim();
+      const sessionsVal = Number(sessionsDone.value || existing?.sessionsDone || 0);
+
+      if (noteVal || weakVal) {
+        history.unshift({
+          date: nowStr,
+          session: sessionsVal || history.length + 1,
+          weakness: weakVal,
+          note: noteVal
+        });
+      }
+
+      const item = {
+        id,
+        name: name.value.trim(),
+        phone: phone.value.trim(),
+        license: license.value,
+        sessionsDone: sessionsVal,
+        status: status.value,
+        nextSchedule: nextSchedule.value.trim(),
+        weakness: weakVal,
+        lessonNote: noteVal,
+        history: history.slice(0, 20),
+        updatedAt: nowStr
+      };
+
+      const idx = students.findIndex(x => x.id === id);
+      if (idx >= 0) students[idx] = item; else students.unshift(item);
+
+      e.target.reset();
+      editId.value = "";
+      submitBtn.textContent = "Lưu & ghi nhận xét buổi học";
+      saveAll();
+      showToast("Đã lưu học viên & lịch sử!");
+    };
+
+    function editStudent(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      editId.value = s.id; name.value = s.name; phone.value = s.phone;
+      license.value = s.license; sessionsDone.value = s.sessionsDone || "";
+      status.value = s.status; nextSchedule.value = s.nextSchedule || "";
+      weakness.value = s.weakness || ""; lessonNote.value = s.lessonNote || "";
+      submitBtn.textContent = "Cập nhật & thêm buổi vào lịch sử";
+      switchTab("teacher");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function delStudent(id) {
+      if (!confirm("Xóa học viên này?")) return;
+      students = students.filter(x => x.id !== id);
+      saveAll();
+    }
+
+    function copyReview(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      const lines = [
+        `NHẬN XÉT BUỔI HỌC (${s.updatedAt})`,
+        `Học viên: ${s.name} — Hạng ${s.license}${s.sessionsDone ? ` (Buổi ${s.sessionsDone})` : ""}`,
+        s.weakness ? `Kỹ năng cần lưu ý: ${s.weakness}` : "",
+        s.lessonNote ? `Nhận xét của thầy: ${s.lessonNote}` : "",
+        s.nextSchedule ? `Lịch buổi tới: ${s.nextSchedule}` : "",
+        `— Thầy Hà | Học Lái Xe Không Khó (${HOTLINE})`
+      ].filter(Boolean);
+      copyText(lines.join("\n"), "Đã copy nhận xét gửi HV!");
+    }
+
+    function speakStudent(id) {
+      const s = students.find(x => x.id === id);
+      if (!s || !("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(`${s.name}, hạng ${s.license}. Yếu: ${s.weakness || "chưa ghi chú"}.`);
+      u.lang = "vi-VN";
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }
+
+    function buildAutoFix(skillsArr, extra) {
+      const tips = SKILLS.filter(s => skillsArr.some(k => k.toLowerCase().includes(s.key.toLowerCase()))).map(s => "• " + s.fix);
+      if (!tips.length) tips.push("• Giữ tốc độ đều, quan sát gương trước khi đổi hướng và hỏi lại thầy ngay chỗ chưa rõ.");
+      if (extra) tips.push(`• Tình huống bạn tự ghi (${extra}): ưu tiên tập chậm trên đoạn đường vắng, bám theo mốc chuẩn trước khi ra phố đông.`);
+      return tips.join("\n");
+    }
+
+    function generateSelfFix() {
+      const n = svName.value.trim() || "Học viên";
+      const p = svPhone.value.trim() || "Chưa nhập";
+      const skillsArr = [...selectedSvSkills];
+      const extra = svExtra.value.trim();
+      const fixText = buildAutoFix(skillsArr, extra);
+
+      svFixText.textContent = `GỢI Ý KHẮC PHỤC CHO ${n.toUpperCase()}:\n` + fixText;
+      svResult.classList.remove("hidden");
+
+      lastStudentReport = [
+        `HỌC VIÊN TỰ ĐÁNH GIÁ`,
+        `Họ tên: ${n} | SĐT: ${p} | Hạng: ${svLicense.value}`,
+        `Mức tự tin: ${svConfidence.value}`,
+        `Kỹ năng tự thấy yếu: ${skillsArr.join(", ") || "Chưa chọn"}`,
+        extra ? `Ghi thêm: ${extra}` : "",
+        `Gợi ý tự luyện:\n${fixText}`
+      ].filter(Boolean).join("\n");
+    }
+
+    function copyStudentReport() {
+      if (!lastStudentReport) generateSelfFix();
+      copyText(lastStudentReport, "Đã copy báo cáo gửi Thầy Hà!");
+    }
+
+    function sendToTeacherQueue() {
+      if (!svName.value.trim() || !svPhone.value.trim()) {
+        showToast("Nhập tên và SĐT trước!"); return;
+      }
+      generateSelfFix();
+      pending.unshift({
+        id: String(Date.now()),
+        name: svName.value.trim(),
+        phone: svPhone.value.trim(),
+        license: svLicense.value,
+        weakness: [...selectedSvSkills].join(", "),
+        lessonNote: `HV tự đánh giá (${svConfidence.value}). ${svExtra.value.trim()}`.trim(),
+        date: new Date().toLocaleDateString("vi-VN")
+      });
+      saveAll();
+      showToast("Đã gửi vào danh sách chờ duyệt của Thầy!");
+    }
+
+    function approvePending(id) {
+      const p = pending.find(x => x.id === id);
+      if (!p) return;
+      students.unshift({
+        id: String(Date.now()),
+        name: p.name, phone: p.phone, license: p.license,
+        sessionsDone: 0, status: "Cần ôn kỹ", nextSchedule: "",
+        weakness: p.weakness, lessonNote: p.lessonNote,
+        history: [{ date: p.date, session: 1, weakness: p.weakness, note: p.lessonNote }],
+        updatedAt: p.date
+      });
+      pending = pending.filter(x => x.id !== id);
+      saveAll();
+      showToast("Đã chuyển vào danh sách chính!");
+    }
+
+    function removePending(id) {
+      pending = pending.filter(x => x.id !== id);
+      saveAll();
+    }
+
+    function exportJson() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ students, pending }, null, 2)], { type: "application/json" }));
+      a.download = `hlxkk-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importJson(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(r.result);
+          if (Array.isArray(data.students)) students = data.students;
+          if (Array.isArray(data.pending)) pending = data.pending;
+          saveAll(); showToast("Đã khôi phục dữ liệu!");
+        } catch { showToast("File JSON không hợp lệ!"); }
+      };
+      r.readAsText(file);
+    }
+
+    function exportCsv() {
+      const rows = [["Ho ten", "So dien thoai", "Hang", "Buoi da hoc", "Trang thai", "Ky nang yeu", "Nhan xet gan nhat", "Lich buoi toi", "Cap nhat"]];
+      students.forEach(s => rows.push([s.name, s.phone, s.license, s.sessionsDone || 0, s.status, s.weakness || "", s.lessonNote || "", s.nextSchedule || "", s.updatedAt]));
+      const csv = rows.map(r => r.map(v => `"${String(v || "").replaceAll('"', '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "hoc-vien-hlxkk.csv";
+      a.click();
+    }
+
+    function render() {
+      pendingCard.style.display = pending.length ? "block" : "none";
+      pendingCount.textContent = pending.length;
+      pendingList.innerHTML = pending.map(p => `
+        <div class="student">
+          <strong>${p.name}</strong> <span class="badge pending">Chờ duyệt</span>
+          <div class="meta">${p.license} · ${p.phone} · ${p.date}</div>
+          <div class="weak">Tự nhận yếu: ${p.weakness || "Chưa chọn"}</div>
+          <div class="meta">${p.lessonNote || ""}</div>
+          <div class="actions">
+            <button class="btn-copy" onclick="approvePending('${p.id}')">Duyệt vào sổ</button>
+            <button onclick="removePending('${p.id}')">Bỏ</button>
+          </div>
+        </div>
+      `).join("");
+
+      const q = search.value.trim().toLowerCase();
+      const filtered = students.filter(s =>
+        !q || [s.name, s.phone, s.license, s.status, s.weakness, s.lessonNote, s.nextSchedule].join(" ").toLowerCase().includes(q)
+      );
+      if (!filtered.length) { list.innerHTML = "<div class='meta'>Chưa có học viên nào.</div>"; return; }
+      list.innerHTML = filtered.map(s => `
+        <div class="student">
+          <div class="row-top">
+            <div><strong>${s.name}</strong> <span class="badge">${s.license} · ${s.sessionsDone || 0} buổi</span></div>
+            <span class="meta">${s.status}</span>
+          </div>
+          <div class="meta">SĐT: ${s.phone} · Cập nhật: ${s.updatedAt}${s.nextSchedule ? ` · Buổi tới: ${s.nextSchedule}` : ""}</div>
+          <div class="weak">Yếu: ${s.weakness || "Chưa ghi chú"}</div>
+          ${s.lessonNote ? `<div class="review">Nhận xét: ${s.lessonNote}</div>` : ""}
+          ${(s.history && s.history.length) ? `
+            <div class="history">
+              ${s.history.slice(0, 3).map(h => `<div><b>${h.date}</b> (Buổi ${h.session}): ${h.weakness ? `[${h.weakness}] ` : ""}${h.note || ""}</div>`).join("")}
+            </div>
+          ` : ""}
+          <div class="actions">
+            <button class="btn-copy" onclick="copyReview('${s.id}')">Copy gửi HV</button>
+            <a href="tel:${s.phone}">Gọi</a>
+            <button onclick="speakStudent('${s.id}')">Đọc tên</button>
+            <button onclick="editStudent('${s.id}')">Sửa / Thêm buổi</button>
+            <button onclick="delStudent('${s.id}')">Xóa</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    initTags();
+    search.oninput = render;
+    render();
+  </script>
+</body>
+</html>
