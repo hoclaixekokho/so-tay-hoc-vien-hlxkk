@@ -46,6 +46,7 @@
     .share-head select { width:auto; padding:4px 8px; font-size:12px; border-radius:7px; }
     .share-bar { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
     .share-btn {
+      display:flex; align-items:center; justify-content:center;
       padding:8px 6px; border-radius:8px; border:none; font-size:12px; font-weight:700;
       color:#fff; cursor:pointer; text-align:center; text-decoration:none;
     }
@@ -81,7 +82,16 @@
     .tag.on { background:#14532d; border-color:var(--accent); color:#dcfce7; font-weight:600; }
     .btn-main { background:var(--accent); color:#052e16; font-weight:700; border:none; margin-top:10px; cursor:pointer; }
     .btn-blue { background:var(--blue); color:#062033; font-weight:700; border:none; margin-top:10px; cursor:pointer; }
-    .btn-zalo-big { background:var(--zalo); color:#fff; font-weight:700; border:none; margin-top:8px; cursor:pointer; }
+    .zalo-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+    .btn-zalo-link {
+      display:flex; align-items:center; justify-content:center;
+      padding:10px; border-radius:8px; background:var(--zalo); color:#fff;
+      font-weight:700; font-size:13px; text-decoration:none;
+    }
+    .btn-copy-sec {
+      padding:10px; border-radius:8px; background:#334155; color:#fff;
+      font-weight:700; font-size:13px; border:none; cursor:pointer;
+    }
     .fix-box {
       color:#bbf7d0; font-size:13px; margin-top:10px; white-space:pre-wrap;
       background:#0b2318; border:1px solid #166534; padding:10px; border-radius:8px;
@@ -129,9 +139,9 @@
   <div id="refBanner" class="ref-banner hidden"></div>
 
   <div class="hotline-bar">
-    <span style="color:#94a3b8;">Thầy Hà (Zalo 0983598285):</span>
+    <span style="color:#94a3b8;">Zalo Thầy Hà:</span>
+    <a href="https://zalo.me/0983598285" target="_blank" rel="noopener">0983 598 285</a>
     <a href="tel:0985187117">0985 187 117</a>
-    <a href="tel:0983598285">0983 598 285</a>
   </div>
 
   <div class="share-wrap">
@@ -144,8 +154,8 @@
       </select>
     </div>
     <div class="share-bar">
-      <button type="button" class="share-btn btn-zalo" onclick="shareZalo()">Gửi qua Zalo</button>
-      <button type="button" class="share-btn btn-fb" onclick="shareFacebook()">Chia sẻ Facebook</button>
+      <button type="button" class="share-btn btn-zalo" onclick="copyShareAndZalo()">Copy & Zalo</button>
+      <button type="button" class="share-btn btn-fb" onclick="shareFacebook()">Facebook</button>
       <button type="button" class="share-btn btn-link" onclick="copyShareLink()">Copy link</button>
     </div>
   </div>
@@ -196,7 +206,10 @@
 
     <div id="bgResult" class="hidden">
       <div class="fix-box" id="bgPlanText"></div>
-      <button type="button" class="btn-zalo-big" onclick="copyBeginnerZalo()">Gửi kết quả này cho Thầy Hà qua Zalo (0983598285)</button>
+      <div class="zalo-row">
+        <button type="button" class="btn-copy-sec" onclick="copyBeginnerOnly()">Copy kết quả</button>
+        <a class="btn-zalo-link" href="https://zalo.me/0983598285" target="_blank" rel="noopener" onclick="copyBeginnerOnly()">Mở Zalo 0983598285</a>
+      </div>
     </div>
   </section>
 
@@ -235,8 +248,11 @@
 
     <div id="svResult" class="hidden">
       <div class="fix-box" id="svFixText"></div>
+      <div class="zalo-row">
+        <button class="btn-copy-sec" type="button" onclick="copyStudentOnly()">Copy kết quả</button>
+        <a class="btn-zalo-link" href="https://zalo.me/0983598285" target="_blank" rel="noopener" onclick="copyStudentOnly()">Mở Zalo 0983598285</a>
+      </div>
       <div class="actions">
-        <button class="btn-copy" type="button" onclick="copyStudentReport()">Gửi kết quả này cho Thầy Hà qua Zalo (0983598285)</button>
         <button type="button" onclick="sendToTeacherQueue()">Lưu nháp chờ duyệt</button>
       </div>
     </div>
@@ -257,7 +273,7 @@
 
     <div id="refResult" class="hidden">
       <div class="fix-box" id="refInviteText"></div>
-      <button type="button" class="btn-zalo-big" onclick="copyReferralInvite()">Copy tin nhắn giới thiệu gửi bạn (Zalo)</button>
+      <button type="button" class="btn-copy-sec" style="margin-top:8px;" onclick="copyReferralInvite()">Copy tin nhắn giới thiệu gửi bạn</button>
     </div>
   </section>
 
@@ -329,8 +345,17 @@
     const BASE_APP_URL = "https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/";
     const SHARE_VERSION = "v=2";
     const ZALO_PHONE = "0983598285";
-    const ZALO_URL = `https://zalo.me/${ZALO_PHONE}`;
     const HOTLINES = "0985 187 117 | 0983 598 285";
+
+    function safeLoadArray(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = JSON.parse(raw || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
 
     const urlParams = new URLSearchParams(location.search);
     const REF_FROM_URL = (urlParams.get("ref") || "").trim();
@@ -372,8 +397,8 @@
       "Buổi tới tập trung sửa lỗi trọng tâm."
     ];
 
-    let students = JSON.parse(localStorage.getItem(KEY_STUDENTS) || "[]");
-    let pending = JSON.parse(localStorage.getItem(KEY_PENDING) || "[]");
+    let students = safeLoadArray(KEY_STUDENTS);
+    let pending = safeLoadArray(KEY_PENDING);
     let selectedSvSkills = new Set();
     let selectedBgSkills = new Set();
     let lastStudentReport = "";
@@ -384,8 +409,330 @@
     function buildFixesFromInput(skillsArr, extraText) {
       const fixes = [];
       const seen = new Set();
-
       SKILLS.forEach(s => {
         if (skillsArr.includes(s.key) && !seen.has(s.fix)) {
           seen.add(s.fix);
           fixes.push("• " + s.fix);
+        }
+      });
+      const lower = (extraText || "").toLowerCase();
+      if (lower) {
+        KEYWORD_FIXES.forEach(item => {
+          if (item.words.some(w => lower.includes(w)) && !seen.has(item.fix)) {
+            seen.add(item.fix);
+            fixes.push("• " + item.fix);
+          }
+        });
+        fixes.push(`• Lưu ý riêng (${extraText.trim()}): tập chậm đường vắng, bám mốc chuẩn trước khi ra phố đông.`);
+      }
+      if (!fixes.length) fixes.push("• Buổi đầu ưu tiên cảm giác xe, ga/phanh & liếc gương để Thầy Hà chốt lỗi gốc.");
+      return fixes;
+    }
+
+    function initReferralBanner() {
+      if (!REF_FROM_URL) return;
+      refBanner.textContent = `Được học viên cũ (${REF_FROM_URL}) giới thiệu tới Thầy Hà — Học Lái Xe Ko Khó (Long Biên).`;
+      refBanner.classList.remove("hidden");
+      refName.value = REF_FROM_URL;
+      selectPath("beginner");
+    }
+
+    function selectPath(mode) {
+      btnBeginner.classList.toggle("active", mode === "beginner");
+      btnRefresher.classList.toggle("active", mode === "refresher");
+      btnReferral.classList.toggle("active", mode === "referral");
+      beginnerFlow.classList.toggle("hidden", mode !== "beginner");
+      refresherFlow.classList.toggle("hidden", mode !== "refresher");
+      referralFlow.classList.toggle("hidden", mode !== "referral");
+    }
+
+    function toggleAdmin() {
+      if (!adminUnlocked) {
+        const pin = prompt("Nhập mã quản lý của Thầy Hà:");
+        if (pin !== ADMIN_PIN) { showToast("Sai mã quản lý!"); return; }
+        adminUnlocked = true;
+      }
+      const hidden = teacherTab.classList.toggle("hidden");
+      toggleAdminBtn.textContent = hidden ? "Khu vực nội bộ — Thầy Hà quản lý" : "Ẩn khu vực quản lý";
+    }
+
+    function buildBeginnerPlan() {
+      const lic = bgLicense.value;
+      const area = bgArea.value.trim() || "Long Biên";
+      const time = bgTime.value.trim() || "Chưa ghi";
+      const who = bgNameOpt.value.trim() || "Học viên mới";
+      const weakArr = [...selectedBgSkills];
+      const extraWeak = (bgWeakNote?.value || "").trim();
+      const weakSummary = [weakArr.join(", "), extraWeak].filter(Boolean).join(" — ") || "Chưa chọn (cần thầy đánh giá buổi đầu)";
+      const refLine = REF_FROM_URL ? `\nNgười giới thiệu: ${REF_FROM_URL}` : "";
+      const fixes = buildFixesFromInput(weakArr, extraWeak);
+      const roadMapShort = `Lộ trình ${lic} (${area}): nền tảng → kỹ năng/sa hình → đường phố thực tế.`;
+      bgPlanText.textContent = `${roadMapShort}\nKhung giờ rảnh: ${time}\nĐiểm yếu tự nhận: ${weakSummary}\n\nCÁCH KHẮC PHỤC TỰ ĐỘNG:\n${fixes.join("\n")}`;
+      bgResult.classList.remove("hidden");
+
+      lastBeginnerReport = [
+        `TƯ VẤN HỌC MỚI — HẠNG ${lic}`,
+        `Học viên: ${who}${refLine}`,
+        `Khu vực: ${area} | Rảnh: ${time}`,
+        `Điểm yếu tự nhận: ${weakSummary}`,
+        `Gợi ý khắc phục:\n${fixes.join("\n")}`,
+        `Zalo Thầy Hà: ${ZALO_PHONE} (${HOTLINES})`
+      ].join("\n");
+    }
+
+    function copyBeginnerOnly() {
+      if (!lastBeginnerReport) buildBeginnerPlan();
+      copyText(lastBeginnerReport, "Đã copy kết quả — dán vào Zalo 0983598285!");
+    }
+
+    function buildReferralInvite() {
+      const who = refName.value.trim() || "Người quen";
+      const note = refNote.value.trim();
+      const link = getShareUrl(who);
+      const text = [
+        `${who} giới thiệu bạn xem lộ trình học lái xe cùng Thầy Hà (Long Biên):`,
+        note ? `Lời nhắn: ${note}` : "",
+        link,
+        `Zalo Thầy Hà: ${ZALO_PHONE} (${HOTLINES})`
+      ].filter(Boolean).join("\n");
+      refInviteText.textContent = text;
+      refResult.classList.remove("hidden");
+      lastReferralInvite = text;
+    }
+
+    function copyReferralInvite() {
+      if (!lastReferralInvite) buildReferralInvite();
+      copyText(lastReferralInvite, "Đã copy tin nhắn giới thiệu!");
+    }
+
+    function buildShareMessage() {
+      const mode = shareAudience.value;
+      const refVal = refName.value.trim() || REF_FROM_URL;
+      const link = getShareUrl(mode === "friend" ? refVal : "");
+      if (mode === "friend") {
+        return `${refVal || "Học viên cũ"} giới thiệu bạn xem lộ trình học lái xe B1/B2/C1/C cùng Thầy Hà (Long Biên):\n${link}\nZalo Thầy Hà: ${ZALO_PHONE} (${HOTLINES})`;
+      }
+      const tail = mode === "new" ? " để buổi tới thầy chỉnh đúng chỗ em đang run" : "";
+      return `Em mở link Sổ Tay Lái Xe này, chọn nhánh phù hợp rồi gửi Zalo lại cho Thầy Hà nhé${tail}:\n${link}\nZalo Thầy Hà: ${ZALO_PHONE} (${HOTLINES})`;
+    }
+
+    function copyShareAndZalo() {
+      copyText(buildShareMessage(), "Đã copy — mở Zalo 0983598285!");
+      const a = document.createElement("a");
+      a.href = `https://zalo.me/${ZALO_PHONE}`;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.click();
+    }
+    function shareFacebook() {
+      const link = getShareUrl(shareAudience.value === "friend" ? (refName.value.trim() || REF_FROM_URL) : "");
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`, "_blank", "noopener");
+    }
+    function copyShareLink() { copyText(buildShareMessage(), "Đã copy link kèm lời nhắn!"); }
+
+    function showToast(msg) {
+      toast.textContent = msg; toast.style.display = "block";
+      clearTimeout(window._t); window._t = setTimeout(() => toast.style.display = "none", 2200);
+    }
+    function copyText(text, msg = "Đã copy!") {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
+    }
+    function fallbackCopy(text, msg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        showToast(msg);
+      } catch { showToast("Không copy được, hãy bôi đen thủ công."); }
+    }
+
+    function initTags() {
+      SKILLS.forEach(s => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "tag"; b.textContent = "+ " + s.key;
+        b.onclick = () => { weakness.value = weakness.value ? `${weakness.value}, ${s.key.toLowerCase()}` : s.key; };
+        teacherWeakTags.appendChild(b);
+
+        const sb = document.createElement("button"); sb.type = "button"; sb.className = "tag"; sb.textContent = s.key;
+        sb.onclick = () => {
+          if (selectedSvSkills.has(s.key)) { selectedSvSkills.delete(s.key); sb.classList.remove("on"); }
+          else { selectedSvSkills.add(s.key); sb.classList.add("on"); }
+        };
+        svSkillTags.appendChild(sb);
+
+        const bb = document.createElement("button"); bb.type = "button"; bb.className = "tag"; bb.textContent = s.key;
+        bb.onclick = () => {
+          if (selectedBgSkills.has(s.key)) { selectedBgSkills.delete(s.key); bb.classList.remove("on"); }
+          else { selectedBgSkills.add(s.key); bb.classList.add("on"); }
+        };
+        bgWeakTags.appendChild(bb);
+      });
+      NOTE_TAGS.forEach(t => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "tag"; b.textContent = "+ " + t;
+        b.onclick = () => { lessonNote.value = lessonNote.value ? `${lessonNote.value} ${t}` : t; };
+        teacherNoteTags.appendChild(b);
+      });
+    }
+
+    function generateSelfFix() {
+      const skillsArr = [...selectedSvSkills];
+      const extra = svExtra.value.trim();
+      const fixes = buildFixesFromInput(skillsArr, extra);
+      const fixText = fixes.join("\n");
+      svFixText.textContent = "GỢI Ý KHẮC PHỤC:\n" + fixText;
+      svResult.classList.remove("hidden");
+
+      const n = svName.value.trim() || "Học viên";
+      const p = svPhone.value.trim() || "Chưa để lại";
+      lastStudentReport = [
+        `TỰ ĐÁNH GIÁ — HẠNG ${svLicense.value}`,
+        `Tên: ${n} | SĐT: ${p} | ${svConfidence.value}`,
+        `Điểm yếu: ${skillsArr.join(", ") || "Chưa chọn"}`,
+        extra ? `Sợ nhất: ${extra}` : "",
+        `Gợi ý khắc phục:\n${fixText}`,
+        `Zalo Thầy Hà: ${ZALO_PHONE} (${HOTLINES})`
+      ].filter(Boolean).join("\n");
+    }
+
+    function copyStudentOnly() {
+      if (!lastStudentReport) generateSelfFix();
+      copyText(lastStudentReport, "Đã copy kết quả — dán vào Zalo 0983598285!");
+    }
+
+    function sendToTeacherQueue() {
+      generateSelfFix();
+      pending.unshift({
+        id: String(Date.now()),
+        name: svName.value.trim() || "HV tự đánh giá",
+        phone: svPhone.value.trim() || "Chưa nhập",
+        license: svLicense.value,
+        weakness: [...selectedSvSkills].join(", "),
+        lessonNote: `${svConfidence.value}. ${svExtra.value.trim()}`.trim(),
+        date: new Date().toLocaleDateString("vi-VN")
+      });
+      saveAll();
+      showToast("Đã lưu nháp chờ duyệt!");
+    }
+
+    function saveAll() {
+      try {
+        localStorage.setItem(KEY_STUDENTS, JSON.stringify(students));
+        localStorage.setItem(KEY_PENDING, JSON.stringify(pending));
+      } catch {}
+      render();
+    }
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const id = editId.value || String(Date.now());
+      const nowStr = new Date().toLocaleDateString("vi-VN");
+      const existing = students.find(x => x.id === id);
+      const history = existing?.history ? [...existing.history] : [];
+      const noteVal = lessonNote.value.trim();
+      const weakVal = weakness.value.trim();
+      const sessionsVal = Number(sessionsDone.value || existing?.sessionsDone || 0);
+      if (noteVal || weakVal) history.unshift({ date: nowStr, session: sessionsVal || history.length + 1, weakness: weakVal, note: noteVal });
+      const item = {
+        id, name: name.value.trim(), phone: phone.value.trim(), license: license.value,
+        sessionsDone: sessionsVal, status: status.value, nextSchedule: nextSchedule.value.trim(),
+        weakness: weakVal, lessonNote: noteVal, history: history.slice(0, 20), updatedAt: nowStr
+      };
+      const idx = students.findIndex(x => x.id === id);
+      if (idx >= 0) students[idx] = item; else students.unshift(item);
+      e.target.reset(); editId.value = ""; submitBtn.textContent = "Lưu & ghi nhận xét buổi học";
+      saveAll(); showToast("Đã lưu!");
+    };
+
+    function approvePending(id) {
+      const p = pending.find(x => x.id === id); if (!p) return;
+      students.unshift({
+        id: String(Date.now()), name: p.name, phone: p.phone, license: p.license,
+        sessionsDone: 0, status: "Cần ôn kỹ", nextSchedule: "", weakness: p.weakness,
+        lessonNote: p.lessonNote, history: [{ date: p.date, session: 1, weakness: p.weakness, note: p.lessonNote }], updatedAt: p.date
+      });
+      pending = pending.filter(x => x.id !== id); saveAll();
+    }
+    function removePending(id) { pending = pending.filter(x => x.id !== id); saveAll(); }
+    function editStudent(id) {
+      const s = students.find(x => x.id === id); if (!s) return;
+      editId.value = s.id; name.value = s.name; phone.value = s.phone; license.value = s.license;
+      sessionsDone.value = s.sessionsDone || ""; status.value = s.status; nextSchedule.value = s.nextSchedule || "";
+      weakness.value = s.weakness || ""; lessonNote.value = s.lessonNote || "";
+      submitBtn.textContent = "Cập nhật & thêm buổi";
+    }
+    function delStudent(id) { if (confirm("Xóa học viên này?")) { students = students.filter(x => x.id !== id); saveAll(); } }
+    function copyReview(id) {
+      const s = students.find(x => x.id === id); if (!s) return;
+      copyText([
+        `NHẬN XÉT BUỔI HỌC (${s.updatedAt})`,
+        `Học viên: ${s.name} — Hạng ${s.license}`,
+        s.weakness ? `Lưu ý: ${s.weakness}` : "",
+        s.lessonNote ? `Thầy nhận xét: ${s.lessonNote}` : "",
+        s.nextSchedule ? `Buổi tới: ${s.nextSchedule}` : "",
+        `— Thầy Hà | Học Lái Xe Ko Khó (${HOTLINES})`
+      ].filter(Boolean).join("\n"), "Đã copy nhận xét!");
+    }
+    function exportJson() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ students, pending }, null, 2)], { type: "application/json" }));
+      a.download = `hlxkk-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
+    }
+    function importJson(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try { const d = JSON.parse(r.result); if (Array.isArray(d.students)) students = d.students; if (Array.isArray(d.pending)) pending = d.pending; saveAll(); showToast("Đã khôi phục!"); }
+        catch { showToast("File không hợp lệ!"); }
+      };
+      r.readAsText(f);
+    }
+    function exportCsv() {
+      const rows = [["Ho ten", "SDT", "Hang", "Buoi", "Trang thai", "Ky nang yeu", "Nhan xet", "Buoi toi", "Cap nhat"]];
+      students.forEach(s => rows.push([s.name, s.phone, s.license, s.sessionsDone || 0, s.status, s.weakness || "", s.lessonNote || "", s.nextSchedule || "", s.updatedAt]));
+      const csv = rows.map(r => r.map(v => `"${String(v || "").replaceAll('"', '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "hoc-vien-hlxkk.csv"; a.click();
+    }
+
+    function render() {
+      pendingCard.style.display = pending.length ? "block" : "none";
+      pendingCount.textContent = pending.length;
+      pendingList.innerHTML = pending.map(p => `
+        <div class="student">
+          <strong>${p.name}</strong> <span class="badge pending">Chờ duyệt</span>
+          <div class="meta">${p.license} · ${p.phone} · ${p.date}</div>
+          <div class="weak">${p.weakness || "Chưa chọn"}</div>
+          <div class="actions">
+            <button class="btn-copy" onclick="approvePending('${p.id}')">Duyệt vào sổ</button>
+            <button onclick="removePending('${p.id}')">Bỏ</button>
+          </div>
+        </div>
+      `).join("");
+      const q = (search?.value || "").trim().toLowerCase();
+      const filtered = students.filter(s => !q || [s.name, s.phone, s.license, s.weakness, s.lessonNote].join(" ").toLowerCase().includes(q));
+      if (!list) return;
+      list.innerHTML = filtered.length ? filtered.map(s => `
+        <div class="student">
+          <strong>${s.name}</strong> <span class="badge">${s.license} · ${s.sessionsDone || 0} buổi</span>
+          <div class="meta">${s.phone} · ${s.status} · ${s.updatedAt}</div>
+          <div class="weak">Yếu: ${s.weakness || "Chưa ghi"}</div>
+          ${s.lessonNote ? `<div class="review">${s.lessonNote}</div>` : ""}
+          <div class="actions">
+            <button class="btn-copy" onclick="copyReview('${s.id}')">Copy gửi HV</button>
+            <button onclick="editStudent('${s.id}')">Sửa</button>
+            <button onclick="delStudent('${s.id}')">Xóa</button>
+          </div>
+        </div>
+      `).join("") : "<div class='meta'>Chưa có học viên.</div>";
+    }
+
+    initTags();
+    initReferralBanner();
+    if (search) search.oninput = render;
+    render();
+  </script>
+</body>
+</html>
