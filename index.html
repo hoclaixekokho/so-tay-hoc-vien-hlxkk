@@ -9,7 +9,9 @@
   <meta property="og:url" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/" />
   <meta property="og:title" content="Sổ Tay Lái Xe — Học Lái Xe Không Khó" />
   <meta property="og:description" content="Tự đánh giá điểm yếu, nhận gợi ý khắc phục và gửi báo cáo cho Thầy Hà (Long Biên)." />
-  <meta property="og-banner.png" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/og-banner.png" />
+  <meta property="og:image" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/og-banner.png" />
   <link rel="icon" href="icon.PNG" />
@@ -258,7 +260,9 @@
   <script>
     const KEY_STUDENTS = "hlxkk_students_v2";
     const KEY_PENDING = "hlxkk_pending_v1";
-    const APP_URL = "https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/";
+    const BASE_APP_URL = "https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/";
+    const SHARE_VERSION = "v=2"; // Khi cần ép Zalo quét lại ảnh, đổi thành v=3, v=4...
+    const APP_URL = `${BASE_APP_URL}?${SHARE_VERSION}`;
     const HOTLINES = "0985 187 117 | 0983 598 285";
 
     const SKILLS = [
