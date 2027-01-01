@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Sổ Tay Lái Xe" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/" />
+  <meta property="og:title" content="Sổ Tay Lái Xe — Học Lái Xe Không Khó" />
+  <meta property="og:description" content="Tự đánh giá điểm yếu, nhận gợi ý khắc phục và gửi báo cáo cho Thầy Hà (Long Biên)." />
+  <meta property="og:image" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/icon.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/icon.PNG" />
   <link rel="icon" href="icon.PNG" />
   <link rel="apple-touch-icon" href="icon.PNG" />
   <title>Sổ Tay Lái Xe — Học Lái Xe Không Khó</title>
@@ -28,7 +35,10 @@
       color:#bbf7d0; text-decoration:none; font-weight:700;
       background:#0b2318; border:1px solid #166534; padding:3px 8px; border-radius:999px;
     }
-    .share-bar { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:12px; }
+    .share-wrap { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin-bottom:12px; }
+    .share-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; font-size:12px; color:var(--muted); }
+    .share-head select { width:auto; padding:4px 8px; font-size:12px; border-radius:7px; }
+    .share-bar { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
     .share-btn {
       padding:8px 6px; border-radius:8px; border:none; font-size:12px; font-weight:700;
       color:#fff; cursor:pointer; text-align:center; text-decoration:none;
@@ -116,10 +126,19 @@
     <a href="tel:0983598285">0983 598 285</a>
   </div>
 
-  <div class="share-bar">
-    <button type="button" class="share-btn btn-zalo" onclick="shareZalo()">Gửi qua Zalo</button>
-    <button type="button" class="share-btn btn-fb" onclick="shareFacebook()">Chia sẻ Facebook</button>
-    <button type="button" class="share-btn btn-link" onclick="copyShareLink()">Copy link</button>
+  <div class="share-wrap">
+    <div class="share-head">
+      <span>Gửi link cho:</span>
+      <select id="shareAudience">
+        <option value="active">HV đang học (ngắn gọn)</option>
+        <option value="new">HV mới / bổ túc (kèm lời mời)</option>
+      </select>
+    </div>
+    <div class="share-bar">
+      <button type="button" class="share-btn btn-zalo" onclick="shareZalo()">Gửi qua Zalo</button>
+      <button type="button" class="share-btn btn-fb" onclick="shareFacebook()">Chia sẻ Facebook</button>
+      <button type="button" class="share-btn btn-link" onclick="copyShareLink()">Copy link</button>
+    </div>
   </div>
 
   <div class="tabs">
@@ -264,8 +283,14 @@
     let selectedSvSkills = new Set();
     let lastStudentReport = "";
 
+    function buildShareMessage() {
+      const mode = shareAudience.value;
+      const tail = mode === "new" ? " để buổi tới thầy chỉnh đúng chỗ em đang run" : "";
+      return `Em mở link Sổ Tay Lái Xe này, bấm sang tab "HV tự đánh giá", chọn chỗ đang yếu rồi copy gửi Zalo lại cho Thầy Hà nhé${tail}:\n${APP_URL}\nThầy Hà: ${HOTLINES}`;
+    }
+
     function shareZalo() {
-      const msg = `Em mở link Sổ Tay Lái Xe này, bấm sang tab "HV tự đánh giá", chọn chỗ đang yếu rồi copy gửi Zalo lại cho Thầy Hà nhé:\n${APP_URL}\nThầy Hà: ${HOTLINES}`;
+      const msg = buildShareMessage();
       if (navigator.share) {
         navigator.share({ title: "Sổ Tay Lái Xe — Học Lái Xe Không Khó", text: msg, url: APP_URL }).catch(() => {
           copyText(msg, "Đã copy tin nhắn để dán vào Zalo!");
@@ -281,7 +306,7 @@
     }
 
     function copyShareLink() {
-      copyText(APP_URL, "Đã copy link phần mềm!");
+      copyText(buildShareMessage(), "Đã copy link kèm lời nhắn!");
     }
 
     function switchTab(tab) {
