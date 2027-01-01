@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-title" content="Sổ Tay Lái Xe" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/" />
-  <meta property="og:title" content="Sổ Tay Lái Xe — Học Lái Xe Không Khó" />
-  <meta property="og:description" content="Tự đánh giá điểm yếu, nhận gợi ý khắc phục và gửi báo cáo cho Thầy Hà (Long Biên)." />
+  <meta property="og:title" content="Sổ Tay Lái Xe — Học Lái Xe Ko Khó" />
+  <meta property="og:description" content="Xem lộ trình B1/B2/C1/C, tự đánh giá điểm yếu và gửi Zalo cho Thầy Hà (Long Biên)." />
   <meta property="og:image" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/og-banner.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -16,7 +16,7 @@
   <meta name="twitter:image" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/og-banner.png" />
   <link rel="icon" href="icon.PNG" />
   <link rel="apple-touch-icon" href="icon.PNG" />
-  <title>Sổ Tay Lái Xe — Học Lái Xe Không Khó</title>
+  <title>Sổ Tay Lái Xe — Học Lái Xe Ko Khó</title>
   <style>
     :root {
       --bg:#0b1220; --card:#152033; --card2:#0f172a; --text:#f8fafc;
@@ -29,6 +29,10 @@
     .top img { width:44px; height:44px; border-radius:10px; object-fit:cover; border:1px solid var(--border); background:#0f172a; flex-shrink:0; }
     h1 { font-size:17px; margin:0; }
     .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .ref-banner {
+      background:#0b2318; border:1px solid #166534; color:#bbf7d0;
+      border-radius:10px; padding:8px 11px; font-size:12px; margin-bottom:10px;
+    }
     .hotline-bar {
       display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px;
       font-size:12px; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:8px 10px;
@@ -48,19 +52,19 @@
     .btn-zalo { background:var(--zalo); }
     .btn-fb { background:var(--fb); }
     .btn-link { background:#334155; }
-    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
-    .tab-btn {
-      padding:10px; border-radius:10px; border:1px solid var(--border);
-      background:var(--card2); color:var(--muted); font-weight:700; font-size:13px; cursor:pointer;
-    }
-    .tab-btn.active { background:var(--accent); color:#052e16; border-color:var(--accent); }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; }
-    .tip-box {
-      background:#0b2318; border:1px solid #166534; border-radius:10px; padding:10px; margin-bottom:12px; font-size:12px; color:#dcfce7;
+    .path-grid { display:grid; grid-template-columns:1fr; gap:10px; }
+    .path-btn {
+      text-align:left; padding:14px; border-radius:12px; border:1px solid var(--border);
+      background:var(--card2); color:var(--text); cursor:pointer;
     }
-    .tip-box summary { font-weight:700; cursor:pointer; color:#86efac; }
-    .tip-box ul { margin:8px 0 0; padding-left:18px; line-height:1.5; }
-    .tip-box li { margin-bottom:4px; }
+    .path-btn strong { display:block; font-size:15px; color:#86efac; margin-bottom:3px; }
+    .path-btn.alt strong { color:#7dd3fc; }
+    .path-btn.ref strong { color:#fde047; }
+    .path-btn span { font-size:12px; color:var(--muted); }
+    .path-btn.active { border-color:var(--accent); background:#0b2318; }
+    .path-btn.alt.active { border-color:var(--blue); background:#082032; }
+    .path-btn.ref.active { border-color:var(--warn); background:#2a2208; }
     label { display:block; font-size:12px; color:var(--muted); margin:8px 0 4px; }
     .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
     .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
@@ -77,6 +81,13 @@
     .tag.on { background:#14532d; border-color:var(--accent); color:#dcfce7; font-weight:600; }
     .btn-main { background:var(--accent); color:#052e16; font-weight:700; border:none; margin-top:10px; cursor:pointer; }
     .btn-blue { background:var(--blue); color:#062033; font-weight:700; border:none; margin-top:10px; cursor:pointer; }
+    .btn-zalo-big { background:var(--zalo); color:#fff; font-weight:700; border:none; margin-top:8px; cursor:pointer; }
+    .fix-box {
+      color:#bbf7d0; font-size:13px; margin-top:10px; white-space:pre-wrap;
+      background:#0b2318; border:1px solid #166534; padding:10px; border-radius:8px;
+    }
+    .admin-gate { text-align:center; padding:8px 0; }
+    .admin-gate button { width:auto; padding:8px 14px; font-size:12px; background:transparent; color:var(--muted); border:1px dashed var(--border); cursor:pointer; }
     .row-tools { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
     .row-tools button, .row-tools label.file-btn {
       width:auto; padding:7px 10px; font-size:12px; border-radius:8px;
@@ -84,19 +95,12 @@
     }
     .student { border-top:1px solid var(--border); padding:12px 0; }
     .student:first-child { border-top:none; padding-top:2px; }
-    .row-top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
     .meta { color:var(--muted); font-size:12px; margin-top:3px; }
     .weak { color:var(--warn); font-size:13px; margin-top:6px; white-space:pre-wrap; }
     .review {
       color:#e2e8f0; font-size:13px; margin-top:6px; white-space:pre-wrap;
       background:var(--card2); border-left:3px solid var(--blue); padding:8px; border-radius:6px;
     }
-    .fix-box {
-      color:#bbf7d0; font-size:13px; margin-top:8px; white-space:pre-wrap;
-      background:#0b2318; border:1px solid #166534; padding:9px; border-radius:8px;
-    }
-    .history { margin-top:8px; padding-left:12px; border-left:2px dashed var(--border); font-size:12px; color:#cbd5e1; }
-    .history div { margin-bottom:5px; }
     .actions { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
     .actions button, .actions a {
       width:auto; padding:6px 10px; font-size:12px; text-decoration:none;
@@ -117,10 +121,12 @@
   <div class="top">
     <img src="icon.PNG" alt="Logo" onerror="this.style.display='none'" />
     <div>
-      <h1>Học Lái Xe Không Khó — Long Biên</h1>
+      <h1>Học Lái Xe Ko Khó — Long Biên</h1>
       <div class="sub">Không học để thi — Mà học để lái được ngoài đường thật</div>
     </div>
   </div>
+
+  <div id="refBanner" class="ref-banner hidden"></div>
 
   <div class="hotline-bar">
     <span style="color:#94a3b8;">Thầy Hà:</span>
@@ -134,6 +140,7 @@
       <select id="shareAudience">
         <option value="active">HV đang học (ngắn gọn)</option>
         <option value="new">HV mới / bổ túc (kèm lời mời)</option>
+        <option value="friend">Người quen được HV cũ giới thiệu</option>
       </select>
     </div>
     <div class="share-bar">
@@ -143,24 +150,121 @@
     </div>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" id="tabTeacherBtn" onclick="switchTab('teacher')">Thầy Hà quản lý</button>
-    <button class="tab-btn" id="tabStudentBtn" onclick="switchTab('student')">HV tự đánh giá</button>
+  <div class="card">
+    <div class="path-grid">
+      <button type="button" class="path-btn active" id="btnBeginner" onclick="selectPath('beginner')">
+        <strong>Tôi chưa biết lái, muốn học B1/B2/C1/C</strong>
+        <span>Chọn hạng bằng, khu vực Long Biên & thời gian rảnh — không cần nhập SĐT trước.</span>
+      </button>
+      <button type="button" class="path-btn alt" id="btnRefresher" onclick="selectPath('refresher')">
+        <strong>Tôi có bằng rồi nhưng vẫn sợ lái</strong>
+        <span>Tự chọn điểm yếu (căn lề, đề-pa, ghép ngang, đường đông) để xem gợi ý & gửi Zalo.</span>
+      </button>
+      <button type="button" class="path-btn ref" id="btnReferral" onclick="selectPath('referral')">
+        <strong>HV cũ giới thiệu bạn bè chuẩn bị học</strong>
+        <span>Tạo link & tin nhắn có tên người giới thiệu để gửi thẳng cho người quen.</span>
+      </button>
+    </div>
   </div>
 
-  <!-- TAB 1: THẦY HÀ -->
-  <section id="teacherTab">
-    <details class="tip-box">
-      <summary>Mẹo làm cho đỡ mất công gõ lại</summary>
-      <ul>
-        <li><b>Không cần dán nguyên đoạn dài của học viên vào ô nhận xét:</b> Chỉ cần giữ lại 1–2 ý cốt lõi để đối chiếu (học viên tự nhận yếu ghép ngang, thực tế đúng), còn phần Nhận xét buổi học ghi đúng đánh giá của thầy.</li>
-        <li><b>Dùng nút chạm nhanh + giọng nói trên iPhone:</b> Bấm tag lỗi (+ Đề-pa, + Ghép ngang...) rồi đọc nhanh 1 câu ngắn, đỡ phải gõ từng chữ.</li>
-        <li><b>Khi nào mới cần bỏ khâu copy tay?</b> Chỉ khi lượng học viên đông hoặc anh với em trai cần xem chung 1 danh sách sống; lúc đó mới nối thêm Google Sheets/Apps Script.</li>
-      </ul>
-    </details>
+  <!-- NHÁNH 1: NGƯỜI CHƯA BIẾT LÁI -->
+  <section id="beginnerFlow" class="card">
+    <strong>Tư vấn lộ trình từ con số 0</strong>
+    <div class="meta">Nhận gợi ý lộ trình trước, sau đó mới gửi Zalo cho Thầy Hà nếu bạn muốn.</div>
 
+    <div class="grid2" style="margin-top:10px;">
+      <select id="bgLicense">
+        <option value="B1">Hạng B1</option>
+        <option value="B2">Hạng B2</option>
+        <option value="C1">Hạng C1</option>
+        <option value="C">Hạng C</option>
+      </select>
+      <input id="bgArea" value="Long Biên" placeholder="Khu vực (VD: Long Biên)" />
+    </div>
+
+    <label for="bgTime">Thời gian rảnh trong tuần</label>
+    <input id="bgTime" placeholder="VD: Chiều sau 17h30 hoặc cuối tuần" />
+
+    <label for="bgNameOpt">Tên gọi (không bắt buộc)</label>
+    <input id="bgNameOpt" placeholder="VD: Anh Minh / Chị Lan" />
+
+    <button type="button" class="btn-main" onclick="buildBeginnerPlan()">Xem gợi ý lộ trình</button>
+
+    <div id="bgResult" class="hidden">
+      <div class="fix-box" id="bgPlanText"></div>
+      <button type="button" class="btn-zalo-big" onclick="copyBeginnerZalo()">Gửi kết quả này cho Thầy Hà qua Zalo</button>
+    </div>
+  </section>
+
+  <!-- NHÁNH 2: ĐÃ CÓ BẰNG / BỔ TÚC -->
+  <section id="refresherFlow" class="card hidden">
+    <strong>Tự đánh giá điểm yếu & nhận gợi ý</strong>
+    <div class="meta">Chọn phần đang thấy run để xem cách khắc phục ngay, không bắt buộc nhập SĐT trước.</div>
+
+    <div class="grid2" style="margin-top:10px;">
+      <select id="svLicense">
+        <option value="B1">Hạng B1</option>
+        <option value="B2">Hạng B2</option>
+        <option value="C1">Hạng C1</option>
+        <option value="C">Hạng C</option>
+        <option value="Bổ túc">Bổ túc tay lái</option>
+      </select>
+      <select id="svConfidence">
+        <option value="2/5 - Còn run, hay lúng túng">Tự tin: 2/5 (Còn run)</option>
+        <option value="3/5 - Tạm ổn, chưa đều">Tự tin: 3/5 (Chưa đều)</option>
+        <option value="4/5 - Khá tự tin">Tự tin: 4/5 (Khá ổn)</option>
+      </select>
+    </div>
+
+    <label>Chạm chọn kỹ năng đang thấy yếu</label>
+    <div class="tags" id="svSkillTags"></div>
+
+    <label for="svExtra">Tình huống bạn sợ nhất (không bắt buộc)</label>
+    <textarea id="svExtra" placeholder="Vd: xe máy tạt đầu lúc rẽ phải, canh đầu xe khi vào ngõ..."></textarea>
+
+    <div class="grid2" style="margin-top:8px;">
+      <input id="svName" placeholder="Tên gọi (không bắt buộc)" />
+      <input id="svPhone" placeholder="SĐT (chỉ nhập nếu muốn thầy gọi)" type="tel" />
+    </div>
+
+    <button class="btn-blue" type="button" onclick="generateSelfFix()">Xem gợi ý khắc phục ngay</button>
+
+    <div id="svResult" class="hidden">
+      <div class="fix-box" id="svFixText"></div>
+      <div class="actions">
+        <button class="btn-copy" type="button" onclick="copyStudentReport()">Gửi kết quả này cho Thầy Hà qua Zalo</button>
+        <button type="button" onclick="sendToTeacherQueue()">Lưu nháp chờ duyệt</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NHÁNH 3: HV CŨ GIỚI THIỆU BẠN BÈ -->
+  <section id="referralFlow" class="card hidden">
+    <strong>Tạo link giới thiệu cho người sắp học</strong>
+    <div class="meta">Học viên cũ nhập tên mình để người quen mở link thấy ngay lời giới thiệu tin cậy.</div>
+
+    <label for="refName">Tên học viên cũ giới thiệu</label>
+    <input id="refName" placeholder="VD: Bảo Minh / Chị Thúy Hạnh" />
+
+    <label for="refNote">Ghi chú thêm cho bạn (không bắt buộc)</label>
+    <input id="refNote" placeholder="VD: Thầy Hà dạy thực tế, không mắng, dễ hiểu" />
+
+    <button type="button" class="btn-main" onclick="buildReferralInvite()">Tạo link & tin nhắn giới thiệu</button>
+
+    <div id="refResult" class="hidden">
+      <div class="fix-box" id="refInviteText"></div>
+      <button type="button" class="btn-zalo-big" onclick="copyReferralInvite()">Copy tin nhắn giới thiệu gửi bạn (Zalo)</button>
+    </div>
+  </section>
+
+  <!-- KHU VỰC QUẢN LÝ NỘI BỘ (ẨN KHỎI KHÁCH) -->
+  <div class="admin-gate">
+    <button type="button" id="toggleAdminBtn" onclick="toggleAdmin()">Khu vực nội bộ — Thầy Hà quản lý</button>
+  </div>
+
+  <section id="teacherTab" class="hidden">
     <div class="card" id="pendingCard" style="display:none;">
-      <strong style="color:#fde047;">Báo cáo tự đánh giá chờ thầy duyệt (<span id="pendingCount">0</span>)</strong>
+      <strong style="color:#fde047;">Báo cáo chờ duyệt (<span id="pendingCount">0</span>)</strong>
       <div id="pendingList" style="margin-top:8px;"></div>
     </div>
 
@@ -187,15 +291,15 @@
           </select>
         </div>
 
-        <label for="nextSchedule">Lịch buổi tiếp theo (để gửi kèm tin nhắn)</label>
+        <label for="nextSchedule">Lịch buổi tiếp theo</label>
         <input id="nextSchedule" placeholder="VD: 16h30 Thứ 3 — Ôn ghép ngang & đường đông" />
 
         <label for="weakness">Kỹ năng đang yếu</label>
-        <textarea id="weakness" placeholder="Vd: căn lề phải, đề-pa, ghép ngang..."></textarea>
+        <textarea id="weakness"></textarea>
         <div class="tags" id="teacherWeakTags"></div>
 
-        <label for="lessonNote">Nhận xét buổi học hôm nay (lưu vào lịch sử + copy gửi HV)</label>
-        <textarea id="lessonNote" placeholder="Hôm nay tiến bộ gì, cần lưu ý gì..."></textarea>
+        <label for="lessonNote">Nhận xét buổi học hôm nay</label>
+        <textarea id="lessonNote"></textarea>
         <div class="tags" id="teacherNoteTags"></div>
 
         <button class="btn-main" type="submit" id="submitBtn">Lưu & ghi nhận xét buổi học</button>
@@ -203,56 +307,13 @@
     </div>
 
     <div class="row-tools">
-      <input id="search" style="flex:1; min-width:170px;" placeholder="Tìm tên, SĐT, kỹ năng, nhận xét..." />
+      <input id="search" style="flex:1; min-width:170px;" placeholder="Tìm tên, SĐT, kỹ năng..." />
       <button type="button" onclick="exportJson()">Sao lưu</button>
       <label class="file-btn">Khôi phục <input type="file" accept=".json" style="display:none" onchange="importJson(event)" /></label>
-      <button type="button" onclick="exportCsv()">Bảng Excel</button>
+      <button type="button" onclick="exportCsv()">Excel</button>
     </div>
 
     <div class="card" id="list"></div>
-  </section>
-
-  <!-- TAB 2: HỌC VIÊN TỰ ĐÁNH GIÁ -->
-  <section id="studentTab" class="hidden">
-    <div class="card">
-      <strong>Học viên tự nhận xét điểm yếu</strong>
-      <div class="meta">Chọn phần đang thấy yếu, hệ thống tự gợi ý cách khắc phục để bạn luyện thêm trước buổi tới.</div>
-
-      <div class="grid2" style="margin-top:10px;">
-        <input id="svName" placeholder="Họ và tên của bạn *" />
-        <input id="svPhone" placeholder="Số điện thoại *" type="tel" />
-      </div>
-      <div class="grid2" style="margin-top:8px;">
-        <select id="svLicense">
-          <option value="B1">Hạng B1</option>
-          <option value="B2">Hạng B2</option>
-          <option value="C1">Hạng C1</option>
-          <option value="C">Hạng C</option>
-          <option value="Bổ túc">Bổ túc tay lái</option>
-        </select>
-        <select id="svConfidence">
-          <option value="2/5 - Còn run, hay lúng túng">Tự tin: 2/5 (Còn run)</option>
-          <option value="3/5 - Tạm ổn, chưa đều">Tự tin: 3/5 (Chưa đều)</option>
-          <option value="4/5 - Khá tự tin">Tự tin: 4/5 (Khá ổn)</option>
-        </select>
-      </div>
-
-      <label>Chạm chọn kỹ năng đang thấy yếu</label>
-      <div class="tags" id="svSkillTags"></div>
-
-      <label for="svExtra">Tự ghi thêm tình huống bạn sợ nhất</label>
-      <textarea id="svExtra" placeholder="Vd: xe máy tạt đầu lúc rẽ phải, canh đầu xe khi vào ngõ..."></textarea>
-
-      <button class="btn-blue" type="button" onclick="generateSelfFix()">Tạo gợi ý khắc phục cho tôi</button>
-
-      <div id="svResult" class="hidden" style="margin-top:12px;">
-        <div class="fix-box" id="svFixText"></div>
-        <div class="actions">
-          <button class="btn-copy" type="button" onclick="copyStudentReport()">Copy gửi Thầy Hà (Zalo)</button>
-          <button type="button" onclick="sendToTeacherQueue()">Lưu trên máy tôi</button>
-        </div>
-      </div>
-    </div>
   </section>
 
   <div class="toast" id="toast">Đã lưu!</div>
@@ -260,19 +321,28 @@
   <script>
     const KEY_STUDENTS = "hlxkk_students_v2";
     const KEY_PENDING = "hlxkk_pending_v1";
+    const ADMIN_PIN = "2027";
     const BASE_APP_URL = "https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/";
-    const SHARE_VERSION = "v=2"; // Khi cần ép Zalo quét lại ảnh, đổi thành v=3, v=4...
-    const APP_URL = `${BASE_APP_URL}?${SHARE_VERSION}`;
+    const SHARE_VERSION = "v=2";
     const HOTLINES = "0985 187 117 | 0983 598 285";
 
+    const urlParams = new URLSearchParams(location.search);
+    const REF_FROM_URL = (urlParams.get("ref") || "").trim();
+
+    function getShareUrl(refName = "") {
+      const q = new URLSearchParams(SHARE_VERSION);
+      if (refName) q.set("ref", refName);
+      return `${BASE_APP_URL}?${q.toString()}`;
+    }
+
     const SKILLS = [
-      { key: "Căn lề phải", fix: "Căn lề phải: chạy chậm đường vắng, giữ vạch/tim đường đúng mốc gương & táp-lô; không nhìn sát mũi xe mà nhìn xa 15–20m." },
-      { key: "Đề-pa", fix: "Đề-pa: làm quen điểm bám côn/phanh trên dốc nhẹ, giữ chân phanh đến khi xe rung nhẹ mới nhả từ từ; không vội đệm ga lớn." },
-      { key: "Ghép ngang", fix: "Ghép ngang: dừng song song đúng cự ly, đánh hết lái theo mốc gương/đuôi xe, trả thẳng lái sớm trước khi lùi sâu." },
-      { key: "Ghép dọc", fix: "Ghép dọc: canh góc vào chuồng rộng từ đầu, chỉnh từng nhịp ngắn và luôn dừng hẳn trước khi đổi số tiến/lùi." },
-      { key: "Quan sát gương", fix: "Gương & điểm mù: tạo thói quen liếc gương trái/phải trước mỗi lần rẽ hoặc đổi làn, kết hợp ngoái đầu kiểm tra nhanh." },
-      { key: "Đường đông", fix: "Đường đông: giữ khoảng cách an toàn với xe trước, ưu tiên phanh nhả nhịp nhàng thay vì phanh gấp; giữ tâm lý bình tĩnh." },
-      { key: "Giữ ga/phanh", fix: "Ga & phanh: đặt gót chân làm trụ, chuyển chân dứt khoát; rà phanh trước ổ gà, ngã tư và xe máy cắt ngang." }
+      { key: "Căn lề phải", fix: "Căn lề phải: chạy chậm đường vắng, giữ mốc gương & táp-lô; nhìn xa 15–20m thay vì dán mắt vào mũi xe." },
+      { key: "Đề-pa", fix: "Đề-pa: làm quen điểm bám trên dốc nhẹ, giữ phanh tới khi xe rung nhẹ mới nhả từ từ." },
+      { key: "Ghép ngang", fix: "Ghép ngang: dừng song song đúng cự ly, đánh lái theo mốc gương/đuôi xe, trả thẳng lái sớm trước khi lùi sâu." },
+      { key: "Ghép dọc", fix: "Ghép dọc: mở góc rộng từ đầu, chỉnh từng nhịp ngắn và dừng hẳn trước khi đổi số." },
+      { key: "Quan sát gương", fix: "Gương & điểm mù: liếc gương trái/phải trước mỗi lần rẽ hoặc đổi làn, kết hợp ngoái đầu kiểm tra." },
+      { key: "Đường đông", fix: "Đường đông: giữ khoảng cách an toàn, phanh nhả nhịp nhàng, không vội bám sát xe trước." },
+      { key: "Giữ ga/phanh", fix: "Ga & phanh: đặt gót làm trụ, rà phanh sớm trước ngã tư và xe máy tạt đầu." }
     ];
 
     const NOTE_TAGS = [
@@ -286,81 +356,174 @@
     let pending = JSON.parse(localStorage.getItem(KEY_PENDING) || "[]");
     let selectedSvSkills = new Set();
     let lastStudentReport = "";
+    let lastBeginnerReport = "";
+    let lastReferralInvite = "";
+    let adminUnlocked = false;
+
+    function initReferralBanner() {
+      if (!REF_FROM_URL) return;
+      refBanner.textContent = `Được học viên cũ (${REF_FROM_URL}) giới thiệu tới Thầy Hà — Học Lái Xe Ko Khó (Long Biên).`;
+      refBanner.classList.remove("hidden");
+      refName.value = REF_FROM_URL;
+      selectPath("beginner");
+    }
+
+    function selectPath(mode) {
+      btnBeginner.classList.toggle("active", mode === "beginner");
+      btnRefresher.classList.toggle("active", mode === "refresher");
+      btnReferral.classList.toggle("active", mode === "referral");
+      beginnerFlow.classList.toggle("hidden", mode !== "beginner");
+      refresherFlow.classList.toggle("hidden", mode !== "refresher");
+      referralFlow.classList.toggle("hidden", mode !== "referral");
+    }
+
+    function toggleAdmin() {
+      if (!adminUnlocked) {
+        const pin = prompt("Nhập mã quản lý của Thầy Hà:");
+        if (pin !== ADMIN_PIN) { showToast("Sai mã quản lý!"); return; }
+        adminUnlocked = true;
+      }
+      const hidden = teacherTab.classList.toggle("hidden");
+      toggleAdminBtn.textContent = hidden ? "Khu vực nội bộ — Thầy Hà quản lý" : "Ẩn khu vực quản lý";
+    }
+
+    function buildBeginnerPlan() {
+      const lic = bgLicense.value;
+      const area = bgArea.value.trim() || "Long Biên";
+      const time = bgTime.value.trim() || "Chưa ghi";
+      const who = bgNameOpt.value.trim() || "Học viên mới";
+      const refLine = REF_FROM_URL ? `\nNgười giới thiệu: ${REF_FROM_URL}` : "";
+      const plan = [
+        `• Giai đoạn 1: Làm quen vô lăng, ga/phanh, điểm mù & cảm giác xe (ưu tiên khu ${area}).`,
+        `• Giai đoạn 2: Đề-pa, căn lề, ghép ngang/dọc & xử lý tình huống giao thông thực tế.`,
+        `• Giai đoạn 3: Chạy đường hỗn hợp & tổng hợp lỗi yếu để tự tin ra phố.`
+      ].join("\n");
+      bgPlanText.textContent = `LỘ TRÌNH GỢI Ý HẠNG ${lic} (${who}):\n${plan}\nKhung giờ rảnh: ${time}`;
+      bgResult.classList.remove("hidden");
+      lastBeginnerReport = `TƯ VẤN HỌC MỚI — HẠNG ${lic}\nHọc viên: ${who}${refLine}\nKhu vực: ${area}\nKhung giờ rảnh: ${time}\nGửi Thầy Hà: ${HOTLINES}`;
+    }
+
+    function copyBeginnerZalo() {
+      if (!lastBeginnerReport) buildBeginnerPlan();
+      copyText(lastBeginnerReport, "Đã copy lộ trình để dán vào Zalo!");
+    }
+
+    function buildReferralInvite() {
+      const who = refName.value.trim() || "Người quen";
+      const note = refNote.value.trim();
+      const link = getShareUrl(who);
+      const text = [
+        `${who} giới thiệu bạn xem lộ trình học lái xe cùng Thầy Hà (Long Biên):`,
+        note ? `Lời nhắn: ${note}` : "",
+        link,
+        `Thầy Hà: ${HOTLINES}`
+      ].filter(Boolean).join("\n");
+      refInviteText.textContent = text;
+      refResult.classList.remove("hidden");
+      lastReferralInvite = text;
+    }
+
+    function copyReferralInvite() {
+      if (!lastReferralInvite) buildReferralInvite();
+      copyText(lastReferralInvite, "Đã copy tin nhắn giới thiệu!");
+    }
 
     function buildShareMessage() {
       const mode = shareAudience.value;
+      const refVal = refName.value.trim() || REF_FROM_URL;
+      const link = getShareUrl(mode === "friend" ? refVal : "");
+      if (mode === "friend") {
+        return `${refVal || "Học viên cũ"} giới thiệu bạn xem lộ trình học lái xe B1/B2/C1/C cùng Thầy Hà (Long Biên):\n${link}\nThầy Hà: ${HOTLINES}`;
+      }
       const tail = mode === "new" ? " để buổi tới thầy chỉnh đúng chỗ em đang run" : "";
-      return `Em mở link Sổ Tay Lái Xe này, bấm sang tab "HV tự đánh giá", chọn chỗ đang yếu rồi copy gửi Zalo lại cho Thầy Hà nhé${tail}:\n${APP_URL}\nThầy Hà: ${HOTLINES}`;
+      return `Em mở link Sổ Tay Lái Xe này, chọn nhánh phù hợp rồi gửi Zalo lại cho Thầy Hà nhé${tail}:\n${link}\nThầy Hà: ${HOTLINES}`;
     }
 
     function shareZalo() {
       const msg = buildShareMessage();
+      const link = getShareUrl(shareAudience.value === "friend" ? (refName.value.trim() || REF_FROM_URL) : "");
       if (navigator.share) {
-        navigator.share({ title: "Sổ Tay Lái Xe — Học Lái Xe Không Khó", text: msg, url: APP_URL }).catch(() => {
-          copyText(msg, "Đã copy tin nhắn để dán vào Zalo!");
-        });
-      } else {
-        copyText(msg, "Đã copy tin nhắn để dán vào Zalo!");
-      }
+        navigator.share({ title: "Sổ Tay Lái Xe — Học Lái Xe Ko Khó", text: msg, url: link }).catch(() => copyText(msg, "Đã copy tin nhắn Zalo!"));
+      } else copyText(msg, "Đã copy tin nhắn Zalo!");
     }
-
     function shareFacebook() {
-      const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(APP_URL)}`;
-      window.open(url, "_blank");
+      const link = getShareUrl(shareAudience.value === "friend" ? (refName.value.trim() || REF_FROM_URL) : "");
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`, "_blank");
     }
-
-    function copyShareLink() {
-      copyText(buildShareMessage(), "Đã copy link kèm lời nhắn!");
-    }
-
-    function switchTab(tab) {
-      const isT = tab === "teacher";
-      teacherTab.classList.toggle("hidden", !isT);
-      studentTab.classList.toggle("hidden", isT);
-      tabTeacherBtn.classList.toggle("active", isT);
-      tabStudentBtn.classList.toggle("active", !isT);
-    }
+    function copyShareLink() { copyText(buildShareMessage(), "Đã copy link kèm lời nhắn!"); }
 
     function showToast(msg) {
-      toast.textContent = msg;
-      toast.style.display = "block";
-      clearTimeout(window._t);
-      window._t = setTimeout(() => toast.style.display = "none", 1900);
+      toast.textContent = msg; toast.style.display = "block";
+      clearTimeout(window._t); window._t = setTimeout(() => toast.style.display = "none", 1900);
     }
-
     function copyText(text, msg = "Đã copy!") {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
-      } else fallbackCopy(text, msg);
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      else fallbackCopy(text, msg);
     }
     function fallbackCopy(text, msg) {
-      const ta = document.createElement("textarea");
-      ta.value = text; document.body.appendChild(ta); ta.select();
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
       document.execCommand("copy"); document.body.removeChild(ta); showToast(msg);
     }
 
     function initTags() {
       SKILLS.forEach(s => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "tag"; b.textContent = "+ " + s.key;
+        const b = document.createElement("button"); b.type = "button"; b.className = "tag"; b.textContent = "+ " + s.key;
         b.onclick = () => { weakness.value = weakness.value ? `${weakness.value}, ${s.key.toLowerCase()}` : s.key; };
         teacherWeakTags.appendChild(b);
 
-        const sb = document.createElement("button");
-        sb.type = "button"; sb.className = "tag"; sb.textContent = s.key;
+        const sb = document.createElement("button"); sb.type = "button"; sb.className = "tag"; sb.textContent = s.key;
         sb.onclick = () => {
           if (selectedSvSkills.has(s.key)) { selectedSvSkills.delete(s.key); sb.classList.remove("on"); }
           else { selectedSvSkills.add(s.key); sb.classList.add("on"); }
         };
         svSkillTags.appendChild(sb);
       });
-
       NOTE_TAGS.forEach(t => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "tag"; b.textContent = "+ " + t;
+        const b = document.createElement("button"); b.type = "button"; b.className = "tag"; b.textContent = "+ " + t;
         b.onclick = () => { lessonNote.value = lessonNote.value ? `${lessonNote.value} ${t}` : t; };
         teacherNoteTags.appendChild(b);
       });
+    }
+
+    function generateSelfFix() {
+      const skillsArr = [...selectedSvSkills];
+      const extra = svExtra.value.trim();
+      const tips = SKILLS.filter(s => skillsArr.includes(s.key)).map(s => "• " + s.fix);
+      if (!tips.length) tips.push("• Ưu tiên tập đều ga/phanh, quan sát gương trước khi đổi hướng.");
+      if (extra) tips.push(`• Tình huống sợ nhất (${extra}): tập chậm đường vắng trước khi ra phố đông.`);
+      const fixText = tips.join("\n");
+      svFixText.textContent = "GỢI Ý KHẮC PHỤC:\n" + fixText;
+      svResult.classList.remove("hidden");
+
+      const n = svName.value.trim() || "Học viên";
+      const p = svPhone.value.trim() || "Chưa để lại";
+      lastStudentReport = [
+        `TỰ ĐÁNH GIÁ — HẠNG ${svLicense.value}`,
+        `Tên: ${n} | SĐT: ${p} | ${svConfidence.value}`,
+        `Điểm yếu: ${skillsArr.join(", ") || "Chưa chọn"}`,
+        extra ? `Sợ nhất: ${extra}` : "",
+        `Gửi Thầy Hà: ${HOTLINES}`
+      ].filter(Boolean).join("\n");
+    }
+
+    function copyStudentReport() {
+      if (!lastStudentReport) generateSelfFix();
+      copyText(lastStudentReport, "Đã copy kết quả gửi Thầy Hà!");
+    }
+
+    function sendToTeacherQueue() {
+      generateSelfFix();
+      pending.unshift({
+        id: String(Date.now()),
+        name: svName.value.trim() || "HV tự đánh giá",
+        phone: svPhone.value.trim() || "Chưa nhập",
+        license: svLicense.value,
+        weakness: [...selectedSvSkills].join(", "),
+        lessonNote: `${svConfidence.value}. ${svExtra.value.trim()}`.trim(),
+        date: new Date().toLocaleDateString("vi-VN")
+      });
+      saveAll();
+      showToast("Đã lưu nháp chờ duyệt!");
     }
 
     function saveAll() {
@@ -378,182 +541,68 @@
       const noteVal = lessonNote.value.trim();
       const weakVal = weakness.value.trim();
       const sessionsVal = Number(sessionsDone.value || existing?.sessionsDone || 0);
-
-      if (noteVal || weakVal) {
-        history.unshift({
-          date: nowStr,
-          session: sessionsVal || history.length + 1,
-          weakness: weakVal,
-          note: noteVal
-        });
-      }
-
+      if (noteVal || weakVal) history.unshift({ date: nowStr, session: sessionsVal || history.length + 1, weakness: weakVal, note: noteVal });
       const item = {
-        id,
-        name: name.value.trim(),
-        phone: phone.value.trim(),
-        license: license.value,
-        sessionsDone: sessionsVal,
-        status: status.value,
-        nextSchedule: nextSchedule.value.trim(),
-        weakness: weakVal,
-        lessonNote: noteVal,
-        history: history.slice(0, 20),
-        updatedAt: nowStr
+        id, name: name.value.trim(), phone: phone.value.trim(), license: license.value,
+        sessionsDone: sessionsVal, status: status.value, nextSchedule: nextSchedule.value.trim(),
+        weakness: weakVal, lessonNote: noteVal, history: history.slice(0, 20), updatedAt: nowStr
       };
-
       const idx = students.findIndex(x => x.id === id);
       if (idx >= 0) students[idx] = item; else students.unshift(item);
-
-      e.target.reset();
-      editId.value = "";
-      submitBtn.textContent = "Lưu & ghi nhận xét buổi học";
-      saveAll();
-      showToast("Đã lưu học viên & lịch sử!");
+      e.target.reset(); editId.value = ""; submitBtn.textContent = "Lưu & ghi nhận xét buổi học";
+      saveAll(); showToast("Đã lưu!");
     };
 
-    function editStudent(id) {
-      const s = students.find(x => x.id === id);
-      if (!s) return;
-      editId.value = s.id; name.value = s.name; phone.value = s.phone;
-      license.value = s.license; sessionsDone.value = s.sessionsDone || "";
-      status.value = s.status; nextSchedule.value = s.nextSchedule || "";
-      weakness.value = s.weakness || ""; lessonNote.value = s.lessonNote || "";
-      submitBtn.textContent = "Cập nhật & thêm buổi vào lịch sử";
-      switchTab("teacher");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function delStudent(id) {
-      if (!confirm("Xóa học viên này?")) return;
-      students = students.filter(x => x.id !== id);
-      saveAll();
-    }
-
-    function copyReview(id) {
-      const s = students.find(x => x.id === id);
-      if (!s) return;
-      const lines = [
-        `NHẬN XÉT BUỔI HỌC (${s.updatedAt})`,
-        `Học viên: ${s.name} — Hạng ${s.license}${s.sessionsDone ? ` (Buổi ${s.sessionsDone})` : ""}`,
-        s.weakness ? `Kỹ năng cần lưu ý: ${s.weakness}` : "",
-        s.lessonNote ? `Nhận xét của thầy: ${s.lessonNote}` : "",
-        s.nextSchedule ? `Lịch buổi tới: ${s.nextSchedule}` : "",
-        `— Thầy Hà | Học Lái Xe Không Khó (${HOTLINES})`
-      ].filter(Boolean);
-      copyText(lines.join("\n"), "Đã copy nhận xét gửi HV!");
-    }
-
-    function speakStudent(id) {
-      const s = students.find(x => x.id === id);
-      if (!s || !("speechSynthesis" in window)) return;
-      const u = new SpeechSynthesisUtterance(`${s.name}, hạng ${s.license}. Yếu: ${s.weakness || "chưa ghi chú"}.`);
-      u.lang = "vi-VN";
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
-    }
-
-    function buildAutoFix(skillsArr, extra) {
-      const tips = SKILLS.filter(s => skillsArr.some(k => k.toLowerCase().includes(s.key.toLowerCase()))).map(s => "• " + s.fix);
-      if (!tips.length) tips.push("• Giữ tốc độ đều, quan sát gương trước khi đổi hướng và hỏi lại thầy ngay chỗ chưa rõ.");
-      if (extra) tips.push(`• Tình huống bạn tự ghi (${extra}): ưu tiên tập chậm trên đoạn đường vắng, bám theo mốc chuẩn trước khi ra phố đông.`);
-      return tips.join("\n");
-    }
-
-    function generateSelfFix() {
-      const n = svName.value.trim() || "Học viên";
-      const p = svPhone.value.trim() || "Chưa nhập";
-      const skillsArr = [...selectedSvSkills];
-      const extra = svExtra.value.trim();
-      const fixText = buildAutoFix(skillsArr, extra);
-
-      svFixText.textContent = `GỢI Ý KHẮC PHỤC CHO ${n.toUpperCase()}:\n` + fixText;
-      svResult.classList.remove("hidden");
-
-      lastStudentReport = [
-        `HỌC VIÊN TỰ ĐÁNH GIÁ`,
-        `Họ tên: ${n} | SĐT: ${p} | Hạng: ${svLicense.value}`,
-        `Mức tự tin: ${svConfidence.value}`,
-        `Kỹ năng tự thấy yếu: ${skillsArr.join(", ") || "Chưa chọn"}`,
-        extra ? `Ghi thêm: ${extra}` : "",
-        `Gợi ý tự luyện:\n${fixText}`,
-        `Gửi Thầy Hà: ${HOTLINES}`
-      ].filter(Boolean).join("\n");
-    }
-
-    function copyStudentReport() {
-      if (!lastStudentReport) generateSelfFix();
-      copyText(lastStudentReport, "Đã copy báo cáo để dán vào Zalo!");
-    }
-
-    function sendToTeacherQueue() {
-      if (!svName.value.trim() || !svPhone.value.trim()) {
-        showToast("Nhập tên và SĐT trước!"); return;
-      }
-      generateSelfFix();
-      pending.unshift({
-        id: String(Date.now()),
-        name: svName.value.trim(),
-        phone: svPhone.value.trim(),
-        license: svLicense.value,
-        weakness: [...selectedSvSkills].join(", "),
-        lessonNote: `HV tự đánh giá (${svConfidence.value}). ${svExtra.value.trim()}`.trim(),
-        date: new Date().toLocaleDateString("vi-VN")
-      });
-      saveAll();
-      showToast("Đã lưu vào mục chờ duyệt trên máy!");
-    }
-
     function approvePending(id) {
-      const p = pending.find(x => x.id === id);
-      if (!p) return;
+      const p = pending.find(x => x.id === id); if (!p) return;
       students.unshift({
-        id: String(Date.now()),
-        name: p.name, phone: p.phone, license: p.license,
-        sessionsDone: 0, status: "Cần ôn kỹ", nextSchedule: "",
-        weakness: p.weakness, lessonNote: p.lessonNote,
-        history: [{ date: p.date, session: 1, weakness: p.weakness, note: p.lessonNote }],
-        updatedAt: p.date
+        id: String(Date.now()), name: p.name, phone: p.phone, license: p.license,
+        sessionsDone: 0, status: "Cần ôn kỹ", nextSchedule: "", weakness: p.weakness,
+        lessonNote: p.lessonNote, history: [{ date: p.date, session: 1, weakness: p.weakness, note: p.lessonNote }], updatedAt: p.date
       });
-      pending = pending.filter(x => x.id !== id);
-      saveAll();
-      showToast("Đã chuyển vào danh sách chính!");
+      pending = pending.filter(x => x.id !== id); saveAll();
     }
-
-    function removePending(id) {
-      pending = pending.filter(x => x.id !== id);
-      saveAll();
+    function removePending(id) { pending = pending.filter(x => x.id !== id); saveAll(); }
+    function editStudent(id) {
+      const s = students.find(x => x.id === id); if (!s) return;
+      editId.value = s.id; name.value = s.name; phone.value = s.phone; license.value = s.license;
+      sessionsDone.value = s.sessionsDone || ""; status.value = s.status; nextSchedule.value = s.nextSchedule || "";
+      weakness.value = s.weakness || ""; lessonNote.value = s.lessonNote || "";
+      submitBtn.textContent = "Cập nhật & thêm buổi";
     }
-
+    function delStudent(id) { if (confirm("Xóa học viên này?")) { students = students.filter(x => x.id !== id); saveAll(); } }
+    function copyReview(id) {
+      const s = students.find(x => x.id === id); if (!s) return;
+      copyText([
+        `NHẬN XÉT BUỔI HỌC (${s.updatedAt})`,
+        `Học viên: ${s.name} — Hạng ${s.license}`,
+        s.weakness ? `Lưu ý: ${s.weakness}` : "",
+        s.lessonNote ? `Thầy nhận xét: ${s.lessonNote}` : "",
+        s.nextSchedule ? `Buổi tới: ${s.nextSchedule}` : "",
+        `— Thầy Hà | Học Lái Xe Ko Khó (${HOTLINES})`
+      ].filter(Boolean).join("\n"), "Đã copy nhận xét!");
+    }
     function exportJson() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify({ students, pending }, null, 2)], { type: "application/json" }));
-      a.download = `hlxkk-backup-${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
+      a.download = `hlxkk-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
     }
-
     function importJson(ev) {
-      const file = ev.target.files[0];
-      if (!file) return;
+      const f = ev.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = () => {
-        try {
-          const data = JSON.parse(r.result);
-          if (Array.isArray(data.students)) students = data.students;
-          if (Array.isArray(data.pending)) pending = data.pending;
-          saveAll(); showToast("Đã khôi phục dữ liệu!");
-        } catch { showToast("File không hợp lệ!"); }
+        try { const d = JSON.parse(r.result); if (Array.isArray(d.students)) students = d.students; if (Array.isArray(d.pending)) pending = d.pending; saveAll(); showToast("Đã khôi phục!"); }
+        catch { showToast("File không hợp lệ!"); }
       };
-      r.readAsText(file);
+      r.readAsText(f);
     }
-
     function exportCsv() {
-      const rows = [["Ho ten", "So dien thoai", "Hang", "Buoi da hoc", "Trang thai", "Ky nang yeu", "Nhan xet gan nhat", "Lich buoi toi", "Cap nhat"]];
+      const rows = [["Ho ten", "SDT", "Hang", "Buoi", "Trang thai", "Ky nang yeu", "Nhan xet", "Buoi toi", "Cap nhat"]];
       students.forEach(s => rows.push([s.name, s.phone, s.license, s.sessionsDone || 0, s.status, s.weakness || "", s.lessonNote || "", s.nextSchedule || "", s.updatedAt]));
       const csv = rows.map(r => r.map(v => `"${String(v || "").replaceAll('"', '""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
-      a.download = "hoc-vien-hlxkk.csv";
-      a.click();
+      a.download = "hoc-vien-hlxkk.csv"; a.click();
     }
 
     function render() {
@@ -563,47 +612,34 @@
         <div class="student">
           <strong>${p.name}</strong> <span class="badge pending">Chờ duyệt</span>
           <div class="meta">${p.license} · ${p.phone} · ${p.date}</div>
-          <div class="weak">Tự nhận yếu: ${p.weakness || "Chưa chọn"}</div>
-          <div class="meta">${p.lessonNote || ""}</div>
+          <div class="weak">${p.weakness || "Chưa chọn"}</div>
           <div class="actions">
             <button class="btn-copy" onclick="approvePending('${p.id}')">Duyệt vào sổ</button>
             <button onclick="removePending('${p.id}')">Bỏ</button>
           </div>
         </div>
       `).join("");
-
-      const q = search.value.trim().toLowerCase();
-      const filtered = students.filter(s =>
-        !q || [s.name, s.phone, s.license, s.status, s.weakness, s.lessonNote, s.nextSchedule].join(" ").toLowerCase().includes(q)
-      );
-      if (!filtered.length) { list.innerHTML = "<div class='meta'>Chưa có học viên nào.</div>"; return; }
-      list.innerHTML = filtered.map(s => `
+      const q = (search?.value || "").trim().toLowerCase();
+      const filtered = students.filter(s => !q || [s.name, s.phone, s.license, s.weakness, s.lessonNote].join(" ").toLowerCase().includes(q));
+      if (!list) return;
+      list.innerHTML = filtered.length ? filtered.map(s => `
         <div class="student">
-          <div class="row-top">
-            <div><strong>${s.name}</strong> <span class="badge">${s.license} · ${s.sessionsDone || 0} buổi</span></div>
-            <span class="meta">${s.status}</span>
-          </div>
-          <div class="meta">SĐT: ${s.phone} · Cập nhật: ${s.updatedAt}${s.nextSchedule ? ` · Buổi tới: ${s.nextSchedule}` : ""}</div>
-          <div class="weak">Yếu: ${s.weakness || "Chưa ghi chú"}</div>
-          ${s.lessonNote ? `<div class="review">Nhận xét: ${s.lessonNote}</div>` : ""}
-          ${(s.history && s.history.length) ? `
-            <div class="history">
-              ${s.history.slice(0, 3).map(h => `<div><b>${h.date}</b> (Buổi ${h.session}): ${h.weakness ? `[${h.weakness}] ` : ""}${h.note || ""}</div>`).join("")}
-            </div>
-          ` : ""}
+          <strong>${s.name}</strong> <span class="badge">${s.license} · ${s.sessionsDone || 0} buổi</span>
+          <div class="meta">${s.phone} · ${s.status} · ${s.updatedAt}</div>
+          <div class="weak">Yếu: ${s.weakness || "Chưa ghi"}</div>
+          ${s.lessonNote ? `<div class="review">${s.lessonNote}</div>` : ""}
           <div class="actions">
             <button class="btn-copy" onclick="copyReview('${s.id}')">Copy gửi HV</button>
-            <a href="tel:${s.phone}">Gọi</a>
-            <button onclick="speakStudent('${s.id}')">Đọc tên</button>
-            <button onclick="editStudent('${s.id}')">Sửa / Thêm buổi</button>
+            <button onclick="editStudent('${s.id}')">Sửa</button>
             <button onclick="delStudent('${s.id}')">Xóa</button>
           </div>
         </div>
-      `).join("");
+      `).join("") : "<div class='meta'>Chưa có học viên.</div>";
     }
 
     initTags();
-    search.oninput = render;
+    initReferralBanner();
+    if (search) search.oninput = render;
     render();
   </script>
 </body>
