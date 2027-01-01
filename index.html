@@ -8,7 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/" />
   <meta property="og:title" content="Sổ Tay Lái Xe — Học Lái Xe Ko Khó" />
-  <meta property="og:description" content="Xem lộ trình B1/B2/C1/C, tự đánh giá điểm yếu và gửi Zalo cho Thầy Hà (Long Biên)." />
+  <meta property="og:description" content="Xem lộ trình B1/B2/C1/C, tự đánh giá điểm yếu, nhận gợi ý khắc phục và gửi Zalo cho Thầy Hà (Long Biên)." />
   <meta property="og:image" content="https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/og-banner.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -158,7 +158,7 @@
       </button>
       <button type="button" class="path-btn alt" id="btnRefresher" onclick="selectPath('refresher')">
         <strong>Tôi có bằng rồi nhưng vẫn sợ lái</strong>
-        <span>Tự chọn điểm yếu (căn lề, đề-pa, ghép ngang, đường đông) để xem gợi ý & gửi Zalo.</span>
+        <span>Tự chọn điểm yếu (căn lề, đề-pa, ghép ngang, quay đầu, đường đông) để xem gợi ý & gửi Zalo.</span>
       </button>
       <button type="button" class="path-btn ref" id="btnReferral" onclick="selectPath('referral')">
         <strong>HV cũ giới thiệu bạn bè chuẩn bị học</strong>
@@ -170,7 +170,7 @@
   <!-- NHÁNH 1: NGƯỜI CHƯA BIẾT LÁI -->
   <section id="beginnerFlow" class="card">
     <strong>Tư vấn lộ trình từ con số 0</strong>
-    <div class="meta">Nhận gợi ý lộ trình trước, kèm phần tự nhận xét điểm lo nhất để kết hợp cùng Thầy Hà.</div>
+    <div class="meta">Lộ trình gọn 1 dòng + tự nhận xét điểm lo nhất để nhận gợi ý khắc phục cùng Thầy Hà.</div>
 
     <div class="grid2" style="margin-top:10px;">
       <select id="bgLicense">
@@ -190,9 +190,9 @@
 
     <label style="margin-top:10px;">Tự nhận xét điểm còn yếu / điều bạn lo nhất (kết hợp cùng Thầy Hà)</label>
     <div class="tags" id="bgWeakTags"></div>
-    <textarea id="bgWeakNote" placeholder="VD: sợ căn lề phải, lo ghép ngang, chưa quen xử lý xe máy tạt đầu..."></textarea>
+    <textarea id="bgWeakNote" placeholder="VD: sợ quay đầu ở ngõ hẹp, xe máy tạt đầu, lùi chuồng, trời tối mưa..."></textarea>
 
-    <button type="button" class="btn-main" onclick="buildBeginnerPlan()">Xem gợi ý lộ trình</button>
+    <button type="button" class="btn-main" onclick="buildBeginnerPlan()">Xem gợi ý khắc phục</button>
 
     <div id="bgResult" class="hidden">
       <div class="fix-box" id="bgPlanText"></div>
@@ -224,7 +224,7 @@
     <div class="tags" id="svSkillTags"></div>
 
     <label for="svExtra">Tình huống bạn sợ nhất (không bắt buộc)</label>
-    <textarea id="svExtra" placeholder="Vd: xe máy tạt đầu lúc rẽ phải, canh đầu xe khi vào ngõ..."></textarea>
+    <textarea id="svExtra" placeholder="Vd: xe máy tạt đầu lúc rẽ phải, quay đầu xe ở ngõ hẹp, đỗ sát vỉa hè..."></textarea>
 
     <div class="grid2" style="margin-top:8px;">
       <input id="svName" placeholder="Tên gọi (không bắt buộc)" />
@@ -344,9 +344,23 @@
       { key: "Đề-pa", fix: "Đề-pa: làm quen điểm bám trên dốc nhẹ, giữ phanh tới khi xe rung nhẹ mới nhả từ từ." },
       { key: "Ghép ngang", fix: "Ghép ngang: dừng song song đúng cự ly, đánh lái theo mốc gương/đuôi xe, trả thẳng lái sớm trước khi lùi sâu." },
       { key: "Ghép dọc", fix: "Ghép dọc: mở góc rộng từ đầu, chỉnh từng nhịp ngắn và dừng hẳn trước khi đổi số." },
-      { key: "Quan sát gương", fix: "Gương & điểm mù: liếc gương trái/phải trước mỗi lần rẽ hoặc đổi làn, kết hợp ngoái đầu kiểm tra." },
+      { key: "Lùi chuồng", fix: "Lùi chuồng: vào số lùi, nhả phanh từ từ, ưu tiên chỉnh lái lúc xe gần đứng yên; luôn kết hợp gương hai bên và camera." },
+      { key: "Quay đầu", fix: "Quay đầu: chọn điểm mở cua rộng, bật xi-nhan sớm, đánh lái hết khi đủ khoảng trống; nếu hẹp thì chia 2–3 nhịp tiến/lùi dứt khoát." },
+      { key: "Đỗ xe sát vỉa hè", fix: "Đỗ sát vỉa hè: kiểm tra vạch cấm/cửa xe mở, tiến chéo nhẹ rồi chỉnh song song; chú ý xe máy vượt bên phải trước khi mở cửa." },
+      { key: "Xe máy tạt đầu", fix: "Xe máy tạt đầu: giữ khoảng cách đệm, không giành đường ở điểm mù; chủ động rà phanh sớm trước ngã tư, chợ và lối ra hẻm." },
+      { key: "Ngõ hẹp / cầu", fix: "Ngõ hẹp & cầu: nhường xe ngược chiều ở đoạn thắt nút cổ chai, canh đầu xe qua gương + mép vạch, giữ tốc độ đều không phanh giật." },
+      { key: "Quan sát gương", fix: "Gương & điểm mù: liếc gương trái/phải trước mỗi lần rẽ hoặc đổi làn, kết hợp ngoái đầu kiểm tra nhanh." },
       { key: "Đường đông", fix: "Đường đông: giữ khoảng cách an toàn, phanh nhả nhịp nhàng, không vội bám sát xe trước." },
-      { key: "Giữ ga/phanh", fix: "Ga & phanh: đặt gót làm trụ, rà phanh sớm trước ngã tư và xe máy tạt đầu." }
+      { key: "Giữ ga/phanh", fix: "Ga & phanh: đặt gót làm trụ, rà phanh sớm trước ổ gà, ngã tư và xe cắt ngang." }
+    ];
+
+    const KEYWORD_FIXES = [
+      { words: ["quay đầu", "đảo đầu", "bẻ lái"], fix: "Quay đầu: chọn điểm mở cua rộng, bật xi-nhan sớm; nếu hẹp thì chia nhịp tiến/lùi rõ ràng, không vội đánh hết lái khi xe còn trôi." },
+      { words: ["lùi", "chuồng", "nhà xe"], fix: "Lùi chuồng: kiểm tra chướng ngại vật phía sau, rà phanh chậm, chỉnh góc sớm và dừng hẳn trước khi đổi số." },
+      { words: ["vỉa hè", "lề trái", "đỗ xe"], fix: "Đỗ sát vỉa hè: giữ xe song song với mép đường, canh gương tránh cạ la-zăng và dặn người ngồi sau quan sát trước khi mở cửa." },
+      { words: ["tạt đầu", "xe máy", "cắt ngang", "rẽ phải"], fix: "Xe máy tạt đầu: luôn chừa khoảng trống bên phải, bật xi-nhan sớm, rà phanh trước khi rẽ để kịp dừng nếu có xe luồn lách." },
+      { words: ["ngõ", "hẹp", "cầu", "dốc", "ngập"], fix: "Ngõ hẹp/cầu/dốc: nhường đường ở chỗ hẹp, giữ chân phanh chủ động, tránh bám đuôi xe tải/xe buýt lên cầu." },
+      { words: ["mưa", "tối", "ban đêm", "chói", "sương"], fix: "Trời tối/mưa: bật đèn phù hợp, giảm tốc độ, tăng khoảng cách an toàn và ưu tiên bám theo vạch kẻ đường rõ nhất." }
     ];
 
     const NOTE_TAGS = [
@@ -364,6 +378,34 @@
     let lastBeginnerReport = "";
     let lastReferralInvite = "";
     let adminUnlocked = false;
+
+    function buildFixesFromInput(skillsArr, extraText) {
+      const fixes = [];
+      const seen = new Set();
+
+      SKILLS.forEach(s => {
+        if (skillsArr.includes(s.key) && !seen.has(s.fix)) {
+          seen.add(s.fix);
+          fixes.push("• " + s.fix);
+        }
+      });
+
+      const lower = (extraText || "").toLowerCase();
+      if (lower) {
+        KEYWORD_FIXES.forEach(item => {
+          if (item.words.some(w => lower.includes(w)) && !seen.has(item.fix)) {
+            seen.add(item.fix);
+            fixes.push("• " + item.fix);
+          }
+        });
+        fixes.push(`• Lưu ý riêng (${extraText.trim()}): tập chậm đường vắng, bám mốc chuẩn trước khi ra phố đông.`);
+      }
+
+      if (!fixes.length) {
+        fixes.push("• Buổi đầu ưu tiên cảm giác xe, ga/phanh & liếc gương để Thầy Hà chốt lỗi gốc.");
+      }
+      return fixes;
+    }
 
     function initReferralBanner() {
       if (!REF_FROM_URL) return;
@@ -402,27 +444,24 @@
       const weakSummary = [weakArr.join(", "), extraWeak].filter(Boolean).join(" — ") || "Chưa chọn (cần thầy đánh giá buổi đầu)";
       const refLine = REF_FROM_URL ? `\nNgười giới thiệu: ${REF_FROM_URL}` : "";
 
-      const plan = [
-        `• Giai đoạn 1: Làm quen vô lăng, ga/phanh, điểm mù & cảm giác xe (ưu tiên khu ${area}).`,
-        `• Giai đoạn 2: Đề-pa, căn lề, ghép ngang/dọc & xử lý tình huống giao thông thực tế.`,
-        `• Giai đoạn 3: Chạy đường hỗn hợp & tổng hợp lỗi yếu để tự tin ra phố.`
-      ].join("\n");
-
-      bgPlanText.textContent = `LỘ TRÌNH GỢI Ý HẠNG ${lic} (${who}):\n${plan}\nKhung giờ rảnh: ${time}\nTự nhận xét điểm yếu: ${weakSummary}`;
+      const fixes = buildFixesFromInput(weakArr, extraWeak);
+      const roadMapShort = `Lộ trình ${lic} (${area}): nền tảng → kỹ năng/sa hình → đường phố thực tế.`;
+      bgPlanText.textContent = `${roadMapShort}\nKhung giờ rảnh: ${time}\nĐiểm yếu tự nhận: ${weakSummary}\n\nCÁCH KHẮC PHỤC TỰ ĐỘNG:\n${fixes.join("\n")}`;
       bgResult.classList.remove("hidden");
 
       lastBeginnerReport = [
         `TƯ VẤN HỌC MỚI — HẠNG ${lic}`,
         `Học viên: ${who}${refLine}`,
-        `Khu vực: ${area} | Khung giờ rảnh: ${time}`,
-        `Tự nhận xét điểm yếu: ${weakSummary}`,
+        `Khu vực: ${area} | Rảnh: ${time}`,
+        `Điểm yếu tự nhận: ${weakSummary}`,
+        `Gợi ý khắc phục:\n${fixes.join("\n")}`,
         `Gửi Thầy Hà: ${HOTLINES}`
       ].join("\n");
     }
 
     function copyBeginnerZalo() {
       if (!lastBeginnerReport) buildBeginnerPlan();
-      copyText(lastBeginnerReport, "Đã copy lộ trình để dán vào Zalo!");
+      copyText(lastBeginnerReport, "Đã copy kết quả để dán vào Zalo!");
     }
 
     function buildReferralInvite() {
@@ -512,10 +551,8 @@
     function generateSelfFix() {
       const skillsArr = [...selectedSvSkills];
       const extra = svExtra.value.trim();
-      const tips = SKILLS.filter(s => skillsArr.includes(s.key)).map(s => "• " + s.fix);
-      if (!tips.length) tips.push("• Ưu tiên tập đều ga/phanh, quan sát gương trước khi đổi hướng.");
-      if (extra) tips.push(`• Tình huống sợ nhất (${extra}): tập chậm đường vắng trước khi ra phố đông.`);
-      const fixText = tips.join("\n");
+      const fixes = buildFixesFromInput(skillsArr, extra);
+      const fixText = fixes.join("\n");
       svFixText.textContent = "GỢI Ý KHẮC PHỤC:\n" + fixText;
       svResult.classList.remove("hidden");
 
@@ -526,6 +563,7 @@
         `Tên: ${n} | SĐT: ${p} | ${svConfidence.value}`,
         `Điểm yếu: ${skillsArr.join(", ") || "Chưa chọn"}`,
         extra ? `Sợ nhất: ${extra}` : "",
+        `Gợi ý khắc phục:\n${fixText}`,
         `Gửi Thầy Hà: ${HOTLINES}`
       ].filter(Boolean).join("\n");
     }
