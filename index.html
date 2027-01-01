@@ -4,21 +4,38 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="HLXKK Sổ HV" />
+  <meta name="apple-mobile-web-app-title" content="Sổ Tay Lái Xe" />
   <link rel="icon" href="icon.PNG" />
   <link rel="apple-touch-icon" href="icon.PNG" />
-  <title>Theo dõi học viên — Học Lái Xe Không Khó</title>
+  <title>Sổ Tay Lái Xe — Học Lái Xe Không Khó</title>
   <style>
     :root {
       --bg:#0b1220; --card:#152033; --card2:#0f172a; --text:#f8fafc;
-      --muted:#94a3b8; --accent:#22c55e; --blue:#38bdf8; --warn:#facc15; --border:#2b3b55;
+      --muted:#94a3b8; --accent:#22c55e; --blue:#38bdf8; --zalo:#0068ff; --fb:#1877f2;
+      --warn:#facc15; --border:#2b3b55;
     }
     * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
     body { margin:0; background:var(--bg); color:var(--text); padding:14px 14px 80px; }
-    .top { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
-    .top img { width:40px; height:40px; border-radius:10px; object-fit:cover; border:1px solid var(--border); background:#0f172a; }
+    .top { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+    .top img { width:44px; height:44px; border-radius:10px; object-fit:cover; border:1px solid var(--border); background:#0f172a; flex-shrink:0; }
     h1 { font-size:17px; margin:0; }
-    .sub { font-size:12px; color:var(--muted); }
+    .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .hotline-bar {
+      display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px;
+      font-size:12px; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:8px 10px;
+    }
+    .hotline-bar a {
+      color:#bbf7d0; text-decoration:none; font-weight:700;
+      background:#0b2318; border:1px solid #166534; padding:3px 8px; border-radius:999px;
+    }
+    .share-bar { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:12px; }
+    .share-btn {
+      padding:8px 6px; border-radius:8px; border:none; font-size:12px; font-weight:700;
+      color:#fff; cursor:pointer; text-align:center; text-decoration:none;
+    }
+    .btn-zalo { background:var(--zalo); }
+    .btn-fb { background:var(--fb); }
+    .btn-link { background:#334155; }
     .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
     .tab-btn {
       padding:10px; border-radius:10px; border:1px solid var(--border);
@@ -26,6 +43,12 @@
     }
     .tab-btn.active { background:var(--accent); color:#052e16; border-color:var(--accent); }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; }
+    .tip-box {
+      background:#0b2318; border:1px solid #166534; border-radius:10px; padding:10px; margin-bottom:12px; font-size:12px; color:#dcfce7;
+    }
+    .tip-box summary { font-weight:700; cursor:pointer; color:#86efac; }
+    .tip-box ul { margin:8px 0 0; padding-left:18px; line-height:1.5; }
+    .tip-box li { margin-bottom:4px; }
     label { display:block; font-size:12px; color:var(--muted); margin:8px 0 4px; }
     .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
     .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
@@ -87,6 +110,18 @@
     </div>
   </div>
 
+  <div class="hotline-bar">
+    <span style="color:#94a3b8;">Thầy Hà:</span>
+    <a href="tel:0985187117">0985 187 117</a>
+    <a href="tel:0983598285">0983 598 285</a>
+  </div>
+
+  <div class="share-bar">
+    <button type="button" class="share-btn btn-zalo" onclick="shareZalo()">Gửi qua Zalo</button>
+    <button type="button" class="share-btn btn-fb" onclick="shareFacebook()">Chia sẻ Facebook</button>
+    <button type="button" class="share-btn btn-link" onclick="copyShareLink()">Copy link</button>
+  </div>
+
   <div class="tabs">
     <button class="tab-btn active" id="tabTeacherBtn" onclick="switchTab('teacher')">Thầy Hà quản lý</button>
     <button class="tab-btn" id="tabStudentBtn" onclick="switchTab('student')">HV tự đánh giá</button>
@@ -94,6 +129,15 @@
 
   <!-- TAB 1: THẦY HÀ -->
   <section id="teacherTab">
+    <details class="tip-box">
+      <summary>Mẹo làm cho đỡ mất công gõ lại</summary>
+      <ul>
+        <li><b>Không cần dán nguyên đoạn dài của học viên vào ô nhận xét:</b> Chỉ cần giữ lại 1–2 ý cốt lõi để đối chiếu (học viên tự nhận yếu ghép ngang, thực tế đúng), còn phần Nhận xét buổi học ghi đúng đánh giá của thầy.</li>
+        <li><b>Dùng nút chạm nhanh + giọng nói trên iPhone:</b> Bấm tag lỗi (+ Đề-pa, + Ghép ngang...) rồi đọc nhanh 1 câu ngắn, đỡ phải gõ từng chữ.</li>
+        <li><b>Khi nào mới cần bỏ khâu copy tay?</b> Chỉ khi lượng học viên đông hoặc anh với em trai cần xem chung 1 danh sách sống; lúc đó mới nối thêm Google Sheets/Apps Script.</li>
+      </ul>
+    </details>
+
     <div class="card" id="pendingCard" style="display:none;">
       <strong style="color:#fde047;">Báo cáo tự đánh giá chờ thầy duyệt (<span id="pendingCount">0</span>)</strong>
       <div id="pendingList" style="margin-top:8px;"></div>
@@ -139,9 +183,9 @@
 
     <div class="row-tools">
       <input id="search" style="flex:1; min-width:170px;" placeholder="Tìm tên, SĐT, kỹ năng, nhận xét..." />
-      <button type="button" onclick="exportJson()">Sao lưu JSON</button>
-      <label class="file-btn">Khôi phục JSON <input type="file" accept=".json" style="display:none" onchange="importJson(event)" /></label>
-      <button type="button" onclick="exportCsv()">CSV</button>
+      <button type="button" onclick="exportJson()">Sao lưu</button>
+      <label class="file-btn">Khôi phục <input type="file" accept=".json" style="display:none" onchange="importJson(event)" /></label>
+      <button type="button" onclick="exportCsv()">Bảng Excel</button>
     </div>
 
     <div class="card" id="list"></div>
@@ -183,8 +227,8 @@
       <div id="svResult" class="hidden" style="margin-top:12px;">
         <div class="fix-box" id="svFixText"></div>
         <div class="actions">
-          <button class="btn-copy" type="button" onclick="copyStudentReport()">Copy gửi Thầy Hà</button>
-          <button type="button" onclick="sendToTeacherQueue()">Gửi vào danh sách chờ duyệt</button>
+          <button class="btn-copy" type="button" onclick="copyStudentReport()">Copy gửi Thầy Hà (Zalo)</button>
+          <button type="button" onclick="sendToTeacherQueue()">Lưu trên máy tôi</button>
         </div>
       </div>
     </div>
@@ -195,7 +239,8 @@
   <script>
     const KEY_STUDENTS = "hlxkk_students_v2";
     const KEY_PENDING = "hlxkk_pending_v1";
-    const HOTLINE = "0985 187 117";
+    const APP_URL = "https://hoclaixekokho.github.io/so-tay-hoc-vien-hlxkk/";
+    const HOTLINES = "0985 187 117 | 0983 598 285";
 
     const SKILLS = [
       { key: "Căn lề phải", fix: "Căn lề phải: chạy chậm đường vắng, giữ vạch/tim đường đúng mốc gương & táp-lô; không nhìn sát mũi xe mà nhìn xa 15–20m." },
@@ -218,6 +263,26 @@
     let pending = JSON.parse(localStorage.getItem(KEY_PENDING) || "[]");
     let selectedSvSkills = new Set();
     let lastStudentReport = "";
+
+    function shareZalo() {
+      const msg = `Em mở link Sổ Tay Lái Xe này, bấm sang tab "HV tự đánh giá", chọn chỗ đang yếu rồi copy gửi Zalo lại cho Thầy Hà nhé:\n${APP_URL}\nThầy Hà: ${HOTLINES}`;
+      if (navigator.share) {
+        navigator.share({ title: "Sổ Tay Lái Xe — Học Lái Xe Không Khó", text: msg, url: APP_URL }).catch(() => {
+          copyText(msg, "Đã copy tin nhắn để dán vào Zalo!");
+        });
+      } else {
+        copyText(msg, "Đã copy tin nhắn để dán vào Zalo!");
+      }
+    }
+
+    function shareFacebook() {
+      const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(APP_URL)}`;
+      window.open(url, "_blank");
+    }
+
+    function copyShareLink() {
+      copyText(APP_URL, "Đã copy link phần mềm!");
+    }
 
     function switchTab(tab) {
       const isT = tab === "teacher";
@@ -345,7 +410,7 @@
         s.weakness ? `Kỹ năng cần lưu ý: ${s.weakness}` : "",
         s.lessonNote ? `Nhận xét của thầy: ${s.lessonNote}` : "",
         s.nextSchedule ? `Lịch buổi tới: ${s.nextSchedule}` : "",
-        `— Thầy Hà | Học Lái Xe Không Khó (${HOTLINE})`
+        `— Thầy Hà | Học Lái Xe Không Khó (${HOTLINES})`
       ].filter(Boolean);
       copyText(lines.join("\n"), "Đã copy nhận xét gửi HV!");
     }
@@ -381,13 +446,14 @@
         `Mức tự tin: ${svConfidence.value}`,
         `Kỹ năng tự thấy yếu: ${skillsArr.join(", ") || "Chưa chọn"}`,
         extra ? `Ghi thêm: ${extra}` : "",
-        `Gợi ý tự luyện:\n${fixText}`
+        `Gợi ý tự luyện:\n${fixText}`,
+        `Gửi Thầy Hà: ${HOTLINES}`
       ].filter(Boolean).join("\n");
     }
 
     function copyStudentReport() {
       if (!lastStudentReport) generateSelfFix();
-      copyText(lastStudentReport, "Đã copy báo cáo gửi Thầy Hà!");
+      copyText(lastStudentReport, "Đã copy báo cáo để dán vào Zalo!");
     }
 
     function sendToTeacherQueue() {
@@ -405,7 +471,7 @@
         date: new Date().toLocaleDateString("vi-VN")
       });
       saveAll();
-      showToast("Đã gửi vào danh sách chờ duyệt của Thầy!");
+      showToast("Đã lưu vào mục chờ duyệt trên máy!");
     }
 
     function approvePending(id) {
@@ -446,7 +512,7 @@
           if (Array.isArray(data.students)) students = data.students;
           if (Array.isArray(data.pending)) pending = data.pending;
           saveAll(); showToast("Đã khôi phục dữ liệu!");
-        } catch { showToast("File JSON không hợp lệ!"); }
+        } catch { showToast("File không hợp lệ!"); }
       };
       r.readAsText(file);
     }
