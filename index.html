@@ -72,7 +72,7 @@
       width:100%; padding:10px; border-radius:8px; border:1px solid var(--border);
       background:var(--card2); color:var(--text); font-size:14px;
     }
-    textarea { min-height:64px; resize:vertical; }
+    textarea { min-height:64px; resize:vertical; margin-top:6px; }
     .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
     .tag {
       width:auto; padding:6px 10px; font-size:12px; border-radius:999px;
@@ -170,7 +170,7 @@
   <!-- NHÁNH 1: NGƯỜI CHƯA BIẾT LÁI -->
   <section id="beginnerFlow" class="card">
     <strong>Tư vấn lộ trình từ con số 0</strong>
-    <div class="meta">Nhận gợi ý lộ trình trước, sau đó mới gửi Zalo cho Thầy Hà nếu bạn muốn.</div>
+    <div class="meta">Nhận gợi ý lộ trình trước, kèm phần tự nhận xét điểm lo nhất để kết hợp cùng Thầy Hà.</div>
 
     <div class="grid2" style="margin-top:10px;">
       <select id="bgLicense">
@@ -187,6 +187,10 @@
 
     <label for="bgNameOpt">Tên gọi (không bắt buộc)</label>
     <input id="bgNameOpt" placeholder="VD: Anh Minh / Chị Lan" />
+
+    <label style="margin-top:10px;">Tự nhận xét điểm còn yếu / điều bạn lo nhất (kết hợp cùng Thầy Hà)</label>
+    <div class="tags" id="bgWeakTags"></div>
+    <textarea id="bgWeakNote" placeholder="VD: sợ căn lề phải, lo ghép ngang, chưa quen xử lý xe máy tạt đầu..."></textarea>
 
     <button type="button" class="btn-main" onclick="buildBeginnerPlan()">Xem gợi ý lộ trình</button>
 
@@ -355,6 +359,7 @@
     let students = JSON.parse(localStorage.getItem(KEY_STUDENTS) || "[]");
     let pending = JSON.parse(localStorage.getItem(KEY_PENDING) || "[]");
     let selectedSvSkills = new Set();
+    let selectedBgSkills = new Set();
     let lastStudentReport = "";
     let lastBeginnerReport = "";
     let lastReferralInvite = "";
@@ -392,15 +397,27 @@
       const area = bgArea.value.trim() || "Long Biên";
       const time = bgTime.value.trim() || "Chưa ghi";
       const who = bgNameOpt.value.trim() || "Học viên mới";
+      const weakArr = [...selectedBgSkills];
+      const extraWeak = (bgWeakNote?.value || "").trim();
+      const weakSummary = [weakArr.join(", "), extraWeak].filter(Boolean).join(" — ") || "Chưa chọn (cần thầy đánh giá buổi đầu)";
       const refLine = REF_FROM_URL ? `\nNgười giới thiệu: ${REF_FROM_URL}` : "";
+
       const plan = [
         `• Giai đoạn 1: Làm quen vô lăng, ga/phanh, điểm mù & cảm giác xe (ưu tiên khu ${area}).`,
         `• Giai đoạn 2: Đề-pa, căn lề, ghép ngang/dọc & xử lý tình huống giao thông thực tế.`,
         `• Giai đoạn 3: Chạy đường hỗn hợp & tổng hợp lỗi yếu để tự tin ra phố.`
       ].join("\n");
-      bgPlanText.textContent = `LỘ TRÌNH GỢI Ý HẠNG ${lic} (${who}):\n${plan}\nKhung giờ rảnh: ${time}`;
+
+      bgPlanText.textContent = `LỘ TRÌNH GỢI Ý HẠNG ${lic} (${who}):\n${plan}\nKhung giờ rảnh: ${time}\nTự nhận xét điểm yếu: ${weakSummary}`;
       bgResult.classList.remove("hidden");
-      lastBeginnerReport = `TƯ VẤN HỌC MỚI — HẠNG ${lic}\nHọc viên: ${who}${refLine}\nKhu vực: ${area}\nKhung giờ rảnh: ${time}\nGửi Thầy Hà: ${HOTLINES}`;
+
+      lastBeginnerReport = [
+        `TƯ VẤN HỌC MỚI — HẠNG ${lic}`,
+        `Học viên: ${who}${refLine}`,
+        `Khu vực: ${area} | Khung giờ rảnh: ${time}`,
+        `Tự nhận xét điểm yếu: ${weakSummary}`,
+        `Gửi Thầy Hà: ${HOTLINES}`
+      ].join("\n");
     }
 
     function copyBeginnerZalo() {
@@ -477,6 +494,13 @@
           else { selectedSvSkills.add(s.key); sb.classList.add("on"); }
         };
         svSkillTags.appendChild(sb);
+
+        const bb = document.createElement("button"); bb.type = "button"; bb.className = "tag"; bb.textContent = s.key;
+        bb.onclick = () => {
+          if (selectedBgSkills.has(s.key)) { selectedBgSkills.delete(s.key); bb.classList.remove("on"); }
+          else { selectedBgSkills.add(s.key); bb.classList.add("on"); }
+        };
+        bgWeakTags.appendChild(bb);
       });
       NOTE_TAGS.forEach(t => {
         const b = document.createElement("button"); b.type = "button"; b.className = "tag"; b.textContent = "+ " + t;
